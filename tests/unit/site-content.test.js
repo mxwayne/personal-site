@@ -1,0 +1,69 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
+import { resolve } from 'node:path'
+import { projects } from '../../src/content/projects.ts'
+import { site } from '../../src/content/site.ts'
+import { readArticles } from '../../scripts/blog-content.js'
+
+const photos = JSON.parse(readFileSync('src/content/photography.json', 'utf8'))
+const studies = JSON.parse(readFileSync('src/content/visual-studies.json', 'utf8'))
+const articles = readArticles(resolve('src/content/writing'))
+const routes = new Set([
+  '/',
+  '/about',
+  '/projects',
+  '/photography',
+  '/writing',
+  '/contact',
+  ...articles.map(post => `/writing/${post.slug}`),
+])
+
+function checkLocal(url) {
+  if (!url.startsWith('/')) return
+  const path = decodeURIComponent(url.split('#')[0].split('?')[0])
+  if (routes.has(path)) return
+  assert.ok(existsSync(resolve('public', path.slice(1))), `Broken local content URL: ${url}`)
+}
+
+test('all content links and media resolve, with unique project and work identifiers', () => {
+  for (const list of [projects, photos.photos, studies]) {
+    assert.equal(new Set(list.map(item => item.id)).size, list.length)
+  }
+  assert.ok(projects.filter(project => project.featured).length >= 3)
+  for (const project of projects) {
+    assert.ok(project.name && project.description && project.status && project.stack.length)
+    for (const url of [project.github, project.website, project.writing, project.cover].filter(
+      Boolean
+    )) {
+      if (url.startsWith('/')) checkLocal(url)
+      else assert.equal(new URL(url).protocol, 'https:')
+    }
+  }
+  for (const work of [...photos.photos, ...studies]) {
+    checkLocal(work.image)
+    if (work.video) checkLocal(work.video)
+  }
+  checkLocal(photos.hero)
+  checkLocal(site.portrait)
+  for (const post of articles) {
+    for (const match of post.html.matchAll(/(?:src|href)="([^"]+)"/g)) checkLocal(match[1])
+  }
+  assert.equal(site.github, 'https://github.com/mxwayne')
+  assert.match(site.email, /^[^@\s]+@[^@\s]+\.[^@\s]+$/)
+})
+
+test('web media is optimized and every public asset is used by site content', () => {
+  const referenced =
+    JSON.stringify([site, projects, photos, studies]) + articles.map(post => post.html).join('')
+  const visit = directory =>
+    readdirSync(directory, { withFileTypes: true }).flatMap(entry => {
+      const path = `${directory}/${entry.name}`
+      return entry.isDirectory() ? visit(path) : [path]
+    })
+  for (const path of visit('public')) {
+    if (path === 'public/favicon.svg') continue
+    assert.match(path, /\.(webp|mp4)$/)
+    assert.ok(referenced.includes(path.slice('public'.length)), `Unused public asset: ${path}`)
+  }
+})

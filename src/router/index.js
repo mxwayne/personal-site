@@ -1,166 +1,96 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import Home from '../views/Home.vue'
-import About from '../components/About.vue'
-import Photos from '../views/photos/photoindex.vue'
-import Videos from '../views/videos/videoindex.vue'
-import Subscribe from '../views/Subscribe.vue'
-import Ai from '../views/Ai.vue'
-import Login from '@/views/Login.vue'
-import Signup from '@/views/Signup.vue'
-import Terms from '../views/Terms.vue'
-import Privacy from '../views/Privacy.vue'
-import Blog from '../views/Blog.vue'
-import Web3D from '../views/articles/Web3D.vue'
-import TrailLog from '../views/articles/TrailLog.vue'
-import ModelingJourney from '../views/articles/3DModelingJourney.vue'
-import AvatarTest from '../views/AvatarTest.vue'
-import FlatVisual from '../views/FlatVisual.vue'
-import Modelling3D from '../views/3DModelling.vue'
-// 存储相关页面
-import Storage from '../views/Storage.vue'
-// 简历生成器
-import ResumeGenerator from '../components/ResumeGenerator.vue'
+import { findPost, posts, articlePath } from '@/content/posts'
+import { site } from '@/content/site'
 
-const routes = [
-  {
-    path: '/',
-    name: 'Home',
-    component: Home,
-  },
+export const routes = [
+  { path: '/', name: 'home', component: () => import('@/views/Home.vue'), meta: { title: '首页' } },
   {
     path: '/about',
-    name: 'About',
-    component: About,
+    name: 'about',
+    component: () => import('@/views/About.vue'),
+    meta: { title: '关于我' },
   },
   {
-    path: '/photoindex',
-    name: 'PhotoIndex',
-    component: Photos,
-    meta: {
-      title: '照片作品集',
-    },
+    path: '/projects',
+    name: 'projects',
+    component: () => import('@/views/Projects.vue'),
+    meta: { title: '项目' },
   },
   {
-    path: '/videoindex',
-    name: 'VideoIndex',
-    component: Videos,
-    meta: {
-      title: '视频作品集',
-    },
+    path: '/photography',
+    name: 'photography',
+    component: () => import('@/views/Photography.vue'),
+    meta: { title: '摄影' },
   },
   {
-    path: '/subscribe',
-    name: 'Subscribe',
-    component: Subscribe,
-    meta: {
-      title: '订阅我们',
-    },
+    path: '/writing',
+    name: 'writing',
+    component: () => import('@/views/Writing.vue'),
+    meta: { title: '文章' },
   },
   {
-    path: '/ai',
-    name: 'Ai',
-    component: Ai,
-    meta: {
-      title: 'AI专区',
-    },
+    path: '/contact',
+    name: 'contact',
+    component: () => import('@/views/Contact.vue'),
+    meta: { title: '联系' },
   },
   {
-    path: '/blog',
-    name: 'Blog',
-    component: Blog,
-    meta: {
-      title: '博客文章',
-    },
+    path: '/writing/:slug',
+    name: 'article',
+    component: () => import('@/views/Article.vue'),
+    beforeEnter: to =>
+      findPost(to.params.slug)
+        ? true
+        : { name: 'not-found', params: { pathMatch: to.path.slice(1).split('/') }, replace: true },
   },
+  { path: '/blog', redirect: '/writing' },
+  { path: '/articles/:slug', redirect: to => `/writing/${to.params.slug}` },
+  ...posts
+    .filter(post => post.legacyId)
+    .map(post => ({ path: `/blog/${post.legacyId}`, redirect: articlePath(post) })),
   {
-    path: '/flat-visual',
-    name: 'FlatVisual',
-    component: FlatVisual,
-    meta: {
-      title: '平面视觉设计',
-    },
+    path: '/works',
+    redirect: to => (to.query.type === 'models' ? '/projects#blender-studies' : '/photography'),
   },
+  { path: '/photoindex', redirect: '/photography' },
+  { path: '/3d-modelling', redirect: '/projects#blender-studies' },
+  { path: '/videoindex', redirect: '/projects#blender-studies' },
+  { path: '/subscribe', redirect: '/contact' },
   {
-    path: '/3d-modelling',
-    name: 'Modelling3D',
-    component: Modelling3D,
-    meta: {
-      title: '3D建模设计',
-    },
-  },
-  {
-    path: '/avatar-test',
-    name: 'AvatarTest',
-    component: AvatarTest,
-    meta: {
-      title: '3D虚拟形象测试',
-    },
-  },
-  {
-    path: '/storage',
-    name: 'Storage',
-    component: Storage,
-    meta: {
-      title: '文件存储管理',
-    },
-  },
-  {
-    path: '/resume-generator',
-    name: 'ResumeGenerator',
-    component: ResumeGenerator,
-    meta: {
-      title: '简历生成器',
-    },
-  },
-  {
-    path: '/login',
-    name: 'Login',
-    component: Login,
-  },
-  {
-    path: '/signup',
-    name: 'Signup',
-    component: Signup,
-  },
-  {
-    path: '/terms',
-    name: 'terms',
-    component: Terms,
-  },
-  {
-    path: '/privacy',
-    name: 'privacy',
-    component: Privacy,
-  },
-  {
-    path: '/articles/web3d',
-    name: 'Web3DArticle',
-    component: Web3D,
-    meta: { title: 'Web3D虚拟人物标准' },
-  },
-  {
-    path: '/articles/trail-log',
-    name: 'TrailLogArticle',
-    component: TrailLog,
-    meta: { title: 'Trail Log 开发日志 · 第一篇' },
-  },
-  {
-    path: '/articles/3d-modeling-journey',
-    name: 'ModelingJourneyArticle',
-    component: ModelingJourney,
-    meta: { title: '我的3D建模学习之路' },
+    path: '/:pathMatch(.*)*',
+    name: 'not-found',
+    component: () => import('@/views/NotFound.vue'),
+    meta: { title: '页面未找到', noindex: true },
   },
 ]
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes,
+  scrollBehavior(to, from, savedPosition) {
+    if (savedPosition) return savedPosition
+    if (to.hash) return { el: to.hash, top: 24 }
+    return { top: 0 }
+  },
 })
 
-// 路由守卫，用于设置页面标题
-router.beforeEach((to, from, next) => {
-  document.title = to.meta.title ? `${to.meta.title} - MilesXWalker Studio` : 'MilesXWalker Studio'
-  next()
+router.afterEach(to => {
+  const post = to.name === 'article' ? findPost(to.params.slug) : undefined
+  const title = post?.title || to.meta.title || '页面未找到'
+  document.title = `${title} · ${site.name}`
+  const metadata = {
+    description: post?.summary || to.meta.description || site.description,
+    robots: to.meta.noindex || (to.name === 'article' && !post) ? 'noindex,follow' : 'index,follow',
+  }
+  for (const [name, content] of Object.entries(metadata)) {
+    let tag = document.head.querySelector(`meta[name="${name}"]`)
+    if (!tag) {
+      tag = document.createElement('meta')
+      tag.name = name
+      document.head.appendChild(tag)
+    }
+    tag.content = content
+  }
 })
 
 export default router

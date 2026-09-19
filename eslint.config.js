@@ -1,24 +1,19 @@
 import prettier from 'eslint-config-prettier'
+import tsParser from '@typescript-eslint/parser'
 import vue from 'eslint-plugin-vue'
 import vueParser from 'vue-eslint-parser'
 
 export default [
   // 忽略的文件和目录
   {
-    ignores: [
-      'node_modules/**',
-      'dist/**',
-      '.vercel/**',
-      '.git/**',
-      '*.min.js',
-      'public/**'
-    ]
+    ignores: ['node_modules/**', 'dist/**', '.vercel/**', '.git/**', '*.min.js', 'public/**'],
   },
-  
+
   // JavaScript 文件配置
   {
-    files: ['**/*.js', '**/*.jsx'],
+    files: ['**/*.js', '**/*.ts'],
     languageOptions: {
+      parser: tsParser,
       ecmaVersion: 'latest',
       sourceType: 'module',
       globals: {
@@ -31,7 +26,7 @@ export default [
         global: 'readonly',
         module: 'readonly',
         require: 'readonly',
-      }
+      },
     },
     rules: {
       // 通用规则
@@ -39,15 +34,17 @@ export default [
       'no-debugger': process.env.NODE_ENV === 'production' ? 'error' : 'off',
       'prefer-const': 'error',
       'no-var': 'error',
-    }
+    },
   },
-  
+
   // Vue 文件配置
   {
     files: ['**/*.vue'],
+    processor: vue.processors['.vue'],
     languageOptions: {
       parser: vueParser,
       parserOptions: {
+        parser: tsParser,
         ecmaVersion: 'latest',
         sourceType: 'module',
       },
@@ -57,8 +54,9 @@ export default [
     },
     rules: {
       // Vue 推荐规则
+      ...vue.configs.base.rules,
       ...vue.configs['vue3-recommended'].rules,
-      
+
       // Vue 自定义规则
       'vue/multi-word-component-names': 'off',
       'vue/no-v-html': 'warn',
@@ -67,15 +65,15 @@ export default [
       'vue/component-definition-name-casing': ['error', 'PascalCase'],
       'vue/component-name-in-template-casing': ['error', 'PascalCase'],
       'vue/no-unused-vars': 'error',
-      
+
       // 通用规则
       'no-console': process.env.NODE_ENV === 'production' ? 'warn' : 'off',
       'no-debugger': process.env.NODE_ENV === 'production' ? 'error' : 'off',
       'prefer-const': 'error',
       'no-var': 'error',
-    }
+    },
   },
-  
+
   // Prettier 配置（必须放在最后）
   prettier,
-] 
+]

@@ -1,18 +1,70 @@
 <template>
-  <div class="home">
-    <Hero msg="Welcome to Your Vue.js App" />
-    <!-- 欢迎页面组件 -->
-    <!-- Gallery 模块已移除 -->
+  <div class="page-shell">
+    <section class="home-intro">
+      <div class="intro-copy">
+        <h1>
+          我是 {{ site.name }}，<br /><span
+            v-for="line in site.introduction"
+            :key="line"
+            class="intro-line"
+            >{{ line }}</span
+          >
+        </h1>
+        <p>{{ site.direction }}<br />这里收藏我的作品，也记录探索中的想法。</p>
+        <div class="action-row">
+          <a :href="site.github" target="_blank" rel="noopener noreferrer"
+            >GitHub<span class="sr-only">（新窗口打开）</span></a
+          >
+          <a :href="`mailto:${site.email}`">Email</a>
+          <RouterLink to="/about">关于我</RouterLink>
+        </div>
+      </div>
+      <figure class="home-photo">
+        <img
+          :src="photography.hero"
+          alt="Early Morning Blues，凌晨的城市摄影"
+          width="1200"
+          height="800"
+          fetchpriority="high"
+        />
+        <figcaption><span>Early Morning Blues</span><span>凌晨四点，城市还没醒</span></figcaption>
+      </figure>
+    </section>
+    <section class="home-section" aria-labelledby="projects-title">
+      <div class="section-heading">
+        <h2 id="projects-title">精选项目</h2>
+        <RouterLink to="/projects">全部项目</RouterLink>
+      </div>
+      <ProjectList :items="projects.filter(project => project.featured).slice(0, 4)" />
+    </section>
+    <section class="home-section" aria-labelledby="recent-title">
+      <div class="section-heading">
+        <h2 id="recent-title">最近写下的</h2>
+        <RouterLink to="/writing">全部文章</RouterLink>
+      </div>
+      <PostList :items="posts.slice(0, 2)" />
+    </section>
+    <section class="home-section" aria-labelledby="photos-title">
+      <div class="section-heading">
+        <h2 id="photos-title">光影片刻</h2>
+        <RouterLink to="/photography">全部摄影</RouterLink>
+      </div>
+      <div class="featured-works">
+        <RouterLink v-for="photo in featuredPhotos" :key="photo.id" to="/photography">
+          <img :src="photo.image" :alt="photo.title" width="800" height="600" loading="lazy" />
+          <h3>{{ photo.title }}</h3>
+          <p>{{ photo.category }}</p>
+        </RouterLink>
+      </div>
+    </section>
   </div>
 </template>
-
 <script setup>
-import Hero from '@/components/ui/Hero.vue'
-// Gallery 组件已移除
+import ProjectList from '@/components/ProjectList.vue'
+import PostList from '@/components/blog/PostList.vue'
+import { posts } from '@/content/posts'
+import { site } from '@/content/site'
+import { projects } from '@/content/projects'
+import photography from '@/content/photography.json'
+const featuredPhotos = [photography.photos[0], photography.photos[2]]
 </script>
-
-<style scoped>
-.home {
-  flex: 1;
-}
-</style>

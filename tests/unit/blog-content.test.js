@@ -1,0 +1,93 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { mkdtempSync, writeFileSync, rmSync, readFileSync, existsSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join, resolve } from 'node:path'
+import { parseArticle, readArticles } from '../../scripts/blog-content.js'
+
+const source = (overrides = {}, body = '## 正文\n\n这是一篇文章。') => {
+  const metadata = {
+    title: '文章',
+    slug: 'example',
+    date: '2024-12-20',
+    summary: '摘要',
+    category: '开发',
+    tags: ['Vue'],
+    draft: false,
+    ...overrides,
+  }
+  return `---\n${Object.entries(metadata)
+    .map(([key, value]) => `${key}: ${JSON.stringify(value)}`)
+    .join('\n')}\n---\n${body}`
+}
+
+test('renders Markdown without executing embedded HTML or JavaScript links', () => {
+  const post = parseArticle(
+    source(
+      {},
+      '## 标题\n\n<script>alert(1)</script>\n\n[危险](javascript:alert(1))\n\n![图片](/images/example.webp)'
+    ),
+    'test.md'
+  )
+  assert.match(post.html, /<h2>标题<\/h2>/)
+  assert.doesNotMatch(post.html, /<script>|href="javascript:/)
+  assert.match(post.html, /loading="lazy"/)
+})
+
+test('rejects bad dates, missing draft state, unsafe slugs and empty content', () => {
+  for (const patch of [
+    { date: '2024-02-30' },
+    { slug: '../private' },
+    { title: '' },
+    { draft: 'false' },
+    { tags: 'Vue' },
+  ]) {
+    assert.throws(() => parseArticle(source(patch), 'invalid.md'))
+  }
+  assert.throws(() => parseArticle(source({}, ''), 'empty.md'))
+})
+
+test('drafts are excluded, posts are sorted and duplicate URLs fail the build', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'personal-site-content-test-'))
+  try {
+    writeFileSync(join(dir, 'a.md'), source({ slug: 'older', date: '2024-01-01' }))
+    writeFileSync(join(dir, 'b.md'), source({ slug: 'newer' }))
+    writeFileSync(join(dir, 'c.md'), source({ slug: 'private', draft: true }))
+    assert.deepEqual(
+      readArticles(dir).map(post => post.slug),
+      ['newer', 'older']
+    )
+    writeFileSync(join(dir, 'd.md'), source({ slug: 'newer' }))
+    assert.throws(() => readArticles(dir), /slug 重复/)
+    writeFileSync(join(dir, 'd.md'), source({ slug: 'other', legacyId: 6 }))
+    writeFileSync(join(dir, 'a.md'), source({ slug: 'older', legacyId: 6 }))
+    assert.throws(() => readArticles(dir), /legacyId 重复/)
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
+  }
+})
+
+test('migrated articles and all portfolio media remain available', () => {
+  const posts = readArticles(resolve('src/content/writing'))
+  assert.deepEqual(
+    posts
+      .map(post => post.slug)
+      .filter(slug => ['trail-log', '3d-modeling-journey', 'web3d'].includes(slug)),
+    ['trail-log', '3d-modeling-journey', 'web3d']
+  )
+  assert.equal(posts.find(post => post.legacyId === 6)?.slug, 'trail-log')
+  assert.equal(posts.find(post => post.legacyId === 7)?.slug, '3d-modeling-journey')
+  const works = {
+    photos: JSON.parse(readFileSync('src/content/photography.json', 'utf8')).photos,
+    models: JSON.parse(readFileSync('src/content/visual-studies.json', 'utf8')),
+  }
+  assert.ok(works.photos.length >= 40)
+  assert.ok(works.models.length >= 12)
+  const modeling = posts.find(post => post.slug === '3d-modeling-journey')
+  for (const work of [...works.photos, ...works.models]) {
+    assert.ok(existsSync(resolve('public', work.image.slice(1))), work.image)
+    if (work.video) assert.ok(existsSync(resolve('public', work.video.slice(1))), work.video)
+  }
+  for (const work of works.models) assert.ok(modeling.html.includes(work.title), work.title)
+  assert.doesNotMatch(posts.map(post => post.html).join(''), /picsum|\{\{|YOUR_|\*\*/)
+})

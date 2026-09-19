@@ -1,10 +1,11 @@
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import path from 'path'
+import { blogContentPlugin } from './scripts/blog-content.js'
 
 // https://vitejs.dev/config/
 export default defineConfig({
-  plugins: [vue()],
+  plugins: [vue(), blogContentPlugin()],
   resolve: {
     alias: {
       '@': path.resolve(__dirname, './src'),
@@ -12,14 +13,14 @@ export default defineConfig({
   },
   server: {
     port: 8080,
-    host: true,
-    open: true, // 自动打开浏览器
+    host: '127.0.0.1',
+    open: false,
   },
   build: {
     rollupOptions: {
       output: {
         manualChunks: {
-          vendor: ['vue', 'vue-router', 'pinia'],
+          vendor: ['vue', 'vue-router'],
         },
       },
     },
