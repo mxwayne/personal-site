@@ -4,7 +4,6 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "installCommand": "npm ci",
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }],
   "headers": [
     {
       "source": "/assets/(.*)",
@@ -31,6 +30,27 @@
           "value": "1; mode=block"
         }
       ]
+    }
+  ],
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/articles/:slug",
+      "destination": "/writing/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/works",
+      "has": [
+        {
+          "type": "query",
+          "key": "type",
+          "value": "models"
+        }
+      ],
+      "destination": "/projects#blender-studies",
+      "permanent": true
     }
   ]
 }

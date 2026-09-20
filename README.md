@@ -3,7 +3,7 @@
 Wayne 的轻量个人主页：介绍自己，展示项目与摄影作品，保存写作记录，并提供联系方式。
 
 - 仓库：[mxwayne/personal-site](https://github.com/mxwayne/personal-site)
-- 本地预览：`http://127.0.0.1:8080`。本轮尚未发布新版，没有已确认的新版公开网址。
+- 开发服务默认：`http://127.0.0.1:8080`；当前生产产物预览：`http://127.0.0.1:5188/`。本轮尚未发布新版，没有已确认的新版公开网址。
 - 技术栈：Vue 3、Vue Router、TypeScript 内容模型、Vite、CSS、Markdown。无需后端、数据库、账号或环境密钥。
 
 ## 运行与构建
@@ -18,12 +18,20 @@ npm run check-all  # lint、类型检查、测试、生产构建
 npm run preview   # 预览 dist
 ```
 
-构建命令为 `npm run build`，产物为 `dist/`。Vercel 配置使用 Vite 静态托管和 SPA 路由回退；无需服务端进程。
+构建命令为 `npm run build`，产物为 `dist/`。Vite 先构建浏览器资源，再复用 Vue 页面生成静态 HTML，当前包含六个主页面与五篇公开文章。页面标题、摘要和正文直接包含在 HTML 中，加载后由 Vue 接管搜索、筛选和作品查看。无需线上服务端进程或新依赖。
+
+Vercel 配置使用 `cleanUrls` 提供无 `.html` 后缀的地址，取消全站 SPA 回退，并生成 `404.html`。固定历史地址生成兼容页面，`/articles/:slug` 与带 `type=models` 的 `/works` 配置永久重定向。普通 Vite preview 不模拟 Vercel 的 HTTP 状态码与重定向规则，正式发布前仍需在托管环境验收旧链接和 HTTP 404。
+
+## 正式域名与分享
+
+正式域名尚未确定，当前不设置 `VITE_SITE_URL`。默认构建会写入 `noindex,follow`，不生成 canonical、绝对分享图片地址或 sitemap，避免把临时地址作为正式站点。
+
+域名确定后，在构建环境设置公开配置 `VITE_SITE_URL` 为确认的 HTTPS 根网址并重新构建；不得包含路径、查询参数或片段。这不是密钥。配置后生成各页面的 canonical、Open Graph / Twitter 分享图片、`sitemap.xml` 和对应 `robots.txt`。文章使用其封面，其他页面使用现有摄影图。404 仍保持 noindex。设置此变量和本地构建不会发布网站。
 
 ## 更新内容
 
 - 个人简介、技能和联系方式：`src/content/site.ts`
-- 项目：`src/content/projects.ts`；新增一项数据即可展示，截图和网站链接可选。
+- 项目：`src/content/projects.ts`；每项指定 `group`（`products` 产品与工具、`explorations` 早期探索、`creative` 创作记录），`featured` 控制首页精选，截图和网站链接可选。
 - 摄影：`src/content/photography.json`；添加唯一 ID、标题、分类和图片路径，分类自动生成。
 - Blender 作品图片与视频：`src/content/visual-studies.json`；保留课程练习/独立创作的区分。
 - 文章：在 `src/content/writing/` 新增 Markdown，填写以下元数据后写正文。
@@ -40,7 +48,7 @@ draft: true
 ---
 ```
 
-准备公开时设为 `draft: false`。日期必须加引号；重复 slug、无效日期和缺失字段会阻止构建。文章使用 `/writing/:slug`，历史文章地址保留跳转。Markdown 不接受原始 HTML。
+准备公开时设为 `draft: false`。日期必须加引号；重复 slug、无效日期和缺失字段会阻止构建。文章使用 `/writing/:slug`，历史文章地址保留跳转。Markdown 不接受原始 HTML。二级标题自动生成文章目录，所有标题生成唯一锚点；修改标题会改变对应锚点。
 
 网页图片放在 `public/images/portfolio/`，优先 WebP；视频放在 `public/media/`，按需播放。不要把原始大图、重复视频和构建产物提交进仓库。保留原片应使用独立的素材归档。
 

@@ -1,6 +1,6 @@
-import { createRouter, createWebHistory } from 'vue-router'
+import { createRouter, createWebHistory, createMemoryHistory } from 'vue-router'
 import { findPost, posts, articlePath } from '@/content/posts'
-import { site } from '@/content/site'
+import { pageMetadata, updatePageMetadata } from '@/content/metadata'
 
 export const routes = [
   { path: '/', name: 'home', component: () => import('@/views/Home.vue'), meta: { title: '首页' } },
@@ -64,33 +64,34 @@ export const routes = [
   },
 ]
 
-const router = createRouter({
-  history: createWebHistory(import.meta.env.BASE_URL),
-  routes,
-  scrollBehavior(to, from, savedPosition) {
-    if (savedPosition) return savedPosition
-    if (to.hash) return { el: to.hash, top: 24 }
-    return { top: 0 }
-  },
-})
-
-router.afterEach(to => {
-  const post = to.name === 'article' ? findPost(to.params.slug) : undefined
-  const title = post?.title || to.meta.title || '页面未找到'
-  document.title = `${title} · ${site.name}`
-  const metadata = {
-    description: post?.summary || to.meta.description || site.description,
-    robots: to.meta.noindex || (to.name === 'article' && !post) ? 'noindex,follow' : 'index,follow',
+export function createSiteRouter() {
+  const router = createRouter({
+    history: import.meta.env.SSR
+      ? createMemoryHistory()
+      : createWebHistory(import.meta.env.BASE_URL),
+    routes,
+    async scrollBehavior(to, from, savedPosition) {
+      if (savedPosition) return savedPosition
+      if (to.hash) {
+        // Initial navigation resolves before main.ts mounts the page.
+        await new Promise(resolve => requestAnimationFrame(resolve))
+        try {
+          const el = document.getElementById(decodeURIComponent(to.hash.slice(1)))
+          if (el) return { el, top: 24 }
+        } catch {
+          /* A malformed URL fragment should not break navigation. */
+        }
+      }
+      return { top: 0 }
+    },
+  })
+  if (!import.meta.env.SSR) {
+    router.afterEach(to => {
+      const post = to.name === 'article' ? findPost(to.params.slug) : undefined
+      updatePageMetadata(pageMetadata(to, post))
+    })
   }
-  for (const [name, content] of Object.entries(metadata)) {
-    let tag = document.head.querySelector(`meta[name="${name}"]`)
-    if (!tag) {
-      tag = document.createElement('meta')
-      tag.name = name
-      document.head.appendChild(tag)
-    }
-    tag.content = content
-  }
-})
+  return router
+}
 
-export default router
+export default createSiteRouter()

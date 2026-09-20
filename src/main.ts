@@ -1,6 +1,9 @@
-import { createApp } from 'vue'
+import { createApp, createSSRApp } from 'vue'
 import App from './App.vue'
 import router from './router'
 import './assets/site.css'
 
-createApp(App).use(router).mount('#app')
+const prerenderedPath = document.querySelector('#app')?.getAttribute('data-page')
+const app = (prerenderedPath === window.location.pathname ? createSSRApp : createApp)(App)
+app.use(router)
+router.isReady().then(() => app.mount('#app'))

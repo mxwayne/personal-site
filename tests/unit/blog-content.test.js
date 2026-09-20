@@ -29,7 +29,7 @@ test('renders Markdown without executing embedded HTML or JavaScript links', () 
     ),
     'test.md'
   )
-  assert.match(post.html, /<h2>标题<\/h2>/)
+  assert.match(post.html, /<h2 id="section-标题">标题<\/h2>/)
   assert.doesNotMatch(post.html, /<script>|href="javascript:/)
   assert.match(post.html, /loading="lazy"/)
 })
@@ -90,4 +90,21 @@ test('migrated articles and all portfolio media remain available', () => {
   }
   for (const work of works.models) assert.ok(modeling.html.includes(work.title), work.title)
   assert.doesNotMatch(posts.map(post => post.html).join(''), /picsum|\{\{|YOUR_|\*\*/)
+})
+
+test('article headings have unique stable anchors and readable table of contents labels', () => {
+  const post = parseArticle(
+    source(
+      {},
+      '## 开始 **构建**\n\n正文\n\n## 开始 构建\n\n### 子标题\n\n## [参考](https://example.com) 与 `代码`'
+    ),
+    'headings.md'
+  )
+  assert.deepEqual(
+    post.headings.map(heading => heading.id),
+    ['section-开始-构建', 'section-开始-构建-2', 'section-参考-与-代码']
+  )
+  assert.equal(post.headings[0].text, '开始 构建')
+  assert.match(post.html, /id="section-子标题"/)
+  assert.equal(new Set([...post.html.matchAll(/id="([^"]+)"/g)].map(match => match[1])).size, 4)
 })

@@ -10,6 +10,7 @@ declare module 'virtual:blog-posts' {
     legacyId?: number
     readingMinutes: number
     html: string
+    headings: { id: string; text: string }[]
   }
   const posts: Post[]
   export default posts

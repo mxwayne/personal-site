@@ -2,9 +2,9 @@
   <div class="page-shell content-page contact-page">
     <header class="page-heading">
       <h1>保持联系</h1>
-      <p>聊聊摄影、设计、编程，或分享一个有趣的想法。</p>
+      <p>聊聊产品构建、AI 工具，或分享一个值得动手实现的想法。</p>
     </header>
-    <p class="contact-intro">欢迎给我写信。</p>
+    <p class="contact-intro">项目反馈、工具交流，或一起探索一个想法，都欢迎写信。</p>
     <a class="contact-email" :href="`mailto:${site.email}`">{{ site.email }}</a>
     <section class="contact-social" aria-labelledby="social-title">
       <h2 id="social-title">也可以在这里找到我</h2>

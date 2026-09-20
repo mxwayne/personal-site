@@ -5,6 +5,7 @@ export interface Project {
   stack: string[]
   status: string
   featured: boolean
+  group: 'products' | 'explorations' | 'creative'
   cover?: string
   coverAlt?: string
   coverCaption?: string
@@ -18,6 +19,7 @@ export interface Project {
 export const projects: Project[] = [
   {
     id: 'openflow',
+    group: 'products',
     name: 'OpenFlow',
     description:
       '把工单要求接到本地素材整理流程。配套浏览器扩展提取尺寸与数量，桌面端据此创建目录、校验素材并统一命名，减少重复操作。',
@@ -32,6 +34,7 @@ export const projects: Project[] = [
   },
   {
     id: 'agent-pulse',
+    group: 'products',
     name: 'Agent Pulse',
     description:
       '让 AI 的工作状态走出聊天窗口。用 macOS 菜单栏、屏幕上的状态展示和一盏蓝牙实体灯，感知 Codex 任务的进展与验收结果。',
@@ -45,6 +48,7 @@ export const projects: Project[] = [
   },
   {
     id: 'tango',
+    group: 'products',
     name: 'Tango',
     description:
       '围绕日常场景学习日语的 iOS 应用。将话题词汇、翻卡复习、拍照识词和错词练习放在一起，让学习从身边的事物开始。',
@@ -54,6 +58,7 @@ export const projects: Project[] = [
   },
   {
     id: 'popo-downloader',
+    group: 'products',
     name: 'POPO 稳定下载助手',
     description:
       '为 POPO 文件夹下载补上队列、暂停和重试。浏览器扩展整理所选目录中的文件，交给 Gopeed 传输，并保留原来的目录结构。',
@@ -64,6 +69,7 @@ export const projects: Project[] = [
   },
   {
     id: 'mplus-console',
+    group: 'products',
     name: 'M+控制台',
     description:
       '连接业务页面与飞书的桌面工具。通过浏览器扩展只读采集数据，在本地去重、汇总，再同步到飞书多维表格，方便查看与跟踪。',
@@ -73,6 +79,7 @@ export const projects: Project[] = [
   },
   {
     id: 'design-system',
+    group: 'explorations',
     name: 'DesignSystem',
     description:
       '从 SwiftUI 开始整理自己的设计语言。把颜色、排版、间距与动效转成可复用的规则和 Tokens，在 macOS 预览工具中检验。',
@@ -83,6 +90,7 @@ export const projects: Project[] = [
   },
   {
     id: 'personal-site',
+    group: 'products',
     name: 'Personal Site',
     description: '我的个人主页。整理项目、摄影与写作，用一个轻量的网站持续记录自己的创作。',
     stack: ['Vue', 'TypeScript', 'Vite', 'Markdown'],
@@ -92,6 +100,7 @@ export const projects: Project[] = [
   },
   {
     id: 'trails',
+    group: 'explorations',
     name: 'Trails / Trail Log',
     description:
       '围绕旅行轨迹与徒步记录展开的个人 App 实践。从 Web 原型转向 SwiftUI，记录对地图、路线与户外体验的探索。',
@@ -102,6 +111,7 @@ export const projects: Project[] = [
   },
   {
     id: 'blender-studies',
+    group: 'creative',
     name: 'Blender 创作与练习',
     description:
       '从材质与光照练习，到角色和海岛场景的独立创作。保留学习过程，并明确区分课程案例与个人作品。',
@@ -113,3 +123,9 @@ export const projects: Project[] = [
     writing: '/writing/3d-modeling-journey',
   },
 ]
+
+export const projectGroups = [
+  { id: 'products', title: '产品与工具', description: '从实际需求出发，持续构建与维护。' },
+  { id: 'explorations', title: '早期探索', description: '还在成形的想法，以及早期的开发记录。' },
+  { id: 'creative', title: '创作记录', description: '设计、建模与视觉表达的练习。' },
+] as const

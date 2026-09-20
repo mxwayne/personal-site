@@ -2,10 +2,10 @@
   <ul class="project-list">
     <li v-for="project in items" :id="project.id" :key="project.id" class="project-item">
       <div class="project-copy">
-        <h2>
+        <component :is="`h${headingLevel}`">
           <RouterLink v-if="project.writing" :to="project.writing">{{ project.name }}</RouterLink>
           <template v-else>{{ project.name }}</template>
-        </h2>
+        </component>
         <p>{{ project.description }}</p>
         <p class="project-details">{{ project.stack.join(' · ') }}</p>
         <div class="project-links">
@@ -39,5 +39,5 @@
 </template>
 <script setup lang="ts">
 import type { Project } from '@/content/projects'
-defineProps<{ items: Project[] }>()
+withDefaults(defineProps<{ items: Project[]; headingLevel?: 2 | 3 }>(), { headingLevel: 2 })
 </script>

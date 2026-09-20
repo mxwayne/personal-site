@@ -35,7 +35,10 @@
         <h2 id="projects-title">精选项目</h2>
         <RouterLink to="/projects">全部项目</RouterLink>
       </div>
-      <ProjectList :items="projects.filter(project => project.featured).slice(0, 4)" />
+      <ProjectList
+        :items="projects.filter(project => project.featured).slice(0, 4)"
+        :heading-level="3"
+      />
     </section>
     <section class="home-section" aria-labelledby="recent-title">
       <div class="section-heading">

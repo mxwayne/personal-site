@@ -9,6 +9,14 @@
         ><span>约 {{ post.readingMinutes }} 分钟</span>
       </p>
     </header>
+    <nav v-if="post.headings.length > 1" class="article-toc" aria-label="文章目录">
+      <h2>本文目录</h2>
+      <ol>
+        <li v-for="heading in post.headings" :key="heading.id">
+          <a :href="`#${encodeURIComponent(heading.id)}`">{{ heading.text }}</a>
+        </li>
+      </ol>
+    </nav>
     <!-- Build-time repository Markdown only; raw HTML disabled in scripts/blog-content.js. -->
     <!-- eslint-disable vue/no-v-html -->
     <div class="prose" v-html="post.html"></div>

@@ -38,7 +38,34 @@ export function parseArticle(source, filename) {
     (typeof data.cover !== 'string' || !data.cover.startsWith('/images/'))
   )
     fail('cover 必须指向 /images/ 下的本地图片')
+  const tokens = markdown.parse(content, {})
+  const headings = []
+  const ids = new Set()
+  for (let index = 0; index < tokens.length; index++) {
+    const token = tokens[index]
+    if (token.type !== 'heading_open') continue
+    const inline = tokens[index + 1]
+    const text =
+      (inline.children || [])
+        .filter(child => child.type === 'text' || child.type === 'code_inline')
+        .map(child => child.content)
+        .join('')
+        .trim() || inline.content
+    const base =
+      'section-' +
+      (text
+        .toLowerCase()
+        .replace(/[^\p{L}\p{N}]+/gu, '-')
+        .replace(/^-|-$/g, '') || 'heading')
+    let id = base
+    let suffix = 2
+    while (ids.has(id)) id = `${base}-${suffix++}`
+    ids.add(id)
+    token.attrSet('id', id)
+    if (token.tag === 'h2') headings.push({ id, text })
+  }
   return {
+    headings,
     title: data.title,
     slug: data.slug,
     date: data.date,
@@ -49,7 +76,7 @@ export function parseArticle(source, filename) {
     legacyId: data.legacyId,
     cover: data.cover,
     readingMinutes: Math.max(1, Math.ceil(content.replace(/\s/g, '').length / 450)),
-    html: markdown.render(content),
+    html: markdown.renderer.render(tokens, markdown.options, {}),
   }
 }
 

@@ -873,3 +873,46 @@ p {
     align-self: flex-start;
   }
 }
+
+.project-jump-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  margin-bottom: 48px;
+}
+.project-group + .project-group {
+  margin-top: 64px;
+}
+.project-group > p {
+  color: var(--muted);
+  margin: 12px 0 28px;
+}
+.project-group > h2,
+.prose h2,
+.prose h3,
+.prose h4 {
+  scroll-margin-top: 32px;
+}
+.project-copy h3 {
+  font-size: 1.5rem;
+  line-height: 1.5;
+}
+.article-toc {
+  padding-bottom: 28px;
+  margin-bottom: 32px;
+  border-bottom: 1px solid var(--line);
+}
+.article-toc h2 {
+  font-size: 1rem;
+  margin-bottom: 16px;
+}
+.article-toc ol {
+  padding-left: 1.5em;
+  margin: 0;
+}
+.article-toc li + li {
+  margin-top: 12px;
+}
+.article-toc a {
+  color: var(--accent);
+}
