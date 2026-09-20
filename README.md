@@ -14,7 +14,7 @@ Node 24 / npm 11（版本见 `.nvmrc`）。
 nvm use
 npm ci
 npm run dev
-npm run check-all  # lint、类型检查、测试、生产构建
+npm run check-all  # lint、类型检查、测试、生产构建及产物验收
 npm run preview   # 预览 dist
 ```
 
@@ -27,6 +27,14 @@ Vercel 配置使用 `cleanUrls` 提供无 `.html` 后缀的地址，取消全站
 正式域名尚未确定，当前不设置 `VITE_SITE_URL`。默认构建会写入 `noindex,follow`，不生成 canonical、绝对分享图片地址或 sitemap，避免把临时地址作为正式站点。
 
 域名确定后，在构建环境设置公开配置 `VITE_SITE_URL` 为确认的 HTTPS 根网址并重新构建；不得包含路径、查询参数或片段。这不是密钥。配置后生成各页面的 canonical、Open Graph / Twitter 分享图片、`sitemap.xml` 和对应 `robots.txt`。文章使用其封面，其他页面使用现有摄影图。404 仍保持 noindex。设置此变量和本地构建不会发布网站。
+
+## 自动检查
+
+`npm run verify:build` 检查已有 `dist/`：所有公开页面、历史入口、文章正文、元信息、站内地址、资源、目录锚点和 sitemap。还会在临时副本中模拟缺页、正文丢失、错误链接与草稿误输出，确认检查能发现问题。它不会修改预览产物。
+
+`.github/workflows/check.yml` 在后续推送、PR 或手动触发时使用 `.nvmrc` 的 Node 版本，运行干净安装和 `check-all`，分别验证域名留空与测试域名；不包含部署步骤。本地配置完成不代表远端任务已执行。
+
+本轮开发目标与最终验收范围见 [开发目标](docs/DEVELOPMENT.md)。
 
 ## 更新内容
 

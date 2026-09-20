@@ -37,10 +37,12 @@ export default [
     },
   },
 
+  // Vue 的完整 flat 推荐配置包含 essential、strongly-recommended 与 recommended。
+  ...vue.configs['flat/recommended'],
+
   // Vue 文件配置
   {
     files: ['**/*.vue'],
-    processor: vue.processors['.vue'],
     languageOptions: {
       parser: vueParser,
       parserOptions: {
@@ -49,14 +51,7 @@ export default [
         sourceType: 'module',
       },
     },
-    plugins: {
-      vue: vue,
-    },
     rules: {
-      // Vue 推荐规则
-      ...vue.configs.base.rules,
-      ...vue.configs['vue3-recommended'].rules,
-
       // Vue 自定义规则
       'vue/multi-word-component-names': 'off',
       'vue/no-v-html': 'warn',
