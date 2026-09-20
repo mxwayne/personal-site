@@ -97,6 +97,7 @@ export const projects: Project[] = [
     status: '持续维护',
     featured: false,
     github: 'https://github.com/mxwayne/personal-site',
+    writing: '/writing/personal-site',
   },
   {
     id: 'trails',

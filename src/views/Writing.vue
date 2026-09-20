@@ -2,25 +2,45 @@
   <div class="page-shell content-page">
     <header class="page-heading">
       <h1>文章</h1>
-      <p>摄影心得、开发记录，以及在探索中留下的思考。</p>
+      <p>从想法到实现，记录项目里的取舍，也留下摄影与创作中的思考。</p>
     </header>
     <div class="blog-controls">
       <label class="search-field"
-        ><span>搜索文章</span><input v-model="query" type="search" placeholder="标题、内容或标签"
+        ><span>搜索文章</span
+        ><input
+          :value="query"
+          type="search"
+          placeholder="标题、内容或标签"
+          @input="setFilters($event.target.value, category)"
       /></label>
       <div class="filter-group" aria-label="文章分类">
         <button
           v-for="item in categories"
           :key="item"
           :aria-pressed="category === item"
-          @click="category = item"
+          @click="setFilters(query, item)"
         >
           {{ item }}
         </button>
       </div>
     </div>
-    <p class="results-count" role="status">{{ filtered.length }} 篇文章</p>
-    <PostList v-if="filtered.length" :items="filtered" />
+    <div class="archive-status">
+      <p class="results-count" role="status">{{ filtered.length }} 篇文章</p>
+      <button v-if="filtered.length && (query || category !== '全部')" class="reset-filters" @click="resetFilters">
+        清除筛选
+      </button>
+    </div>
+    <div v-if="filtered.length">
+      <section
+        v-for="group in years"
+        :key="group.year"
+        class="archive-year"
+        :aria-labelledby="`year-${group.year}`"
+      >
+        <h2 :id="`year-${group.year}`">{{ group.year }}</h2>
+        <PostList :items="group.items" :heading-level="3" />
+      </section>
+    </div>
     <div v-else class="empty-state">
       <h2>没有找到相关文章</h2>
       <p>换个关键词，或查看全部文章。</p>
@@ -29,9 +49,12 @@
   </div>
 </template>
 <script setup>
-import { computed, ref } from 'vue'
+import { computed, ref, onMounted, watch } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 import { posts } from '@/content/posts'
 import PostList from '@/components/blog/PostList.vue'
+const route = useRoute()
+const router = useRouter()
 const query = ref('')
 const category = ref('全部')
 const categories = ['全部', ...new Set(posts.map(post => post.category))]
@@ -44,8 +67,32 @@ const filtered = computed(() =>
         .includes(query.value.trim().toLowerCase())
   )
 )
-const resetFilters = () => {
-  query.value = ''
-  category.value = '全部'
+const years = computed(() => {
+  const groups = new Map()
+  for (const post of filtered.value) {
+    const year = post.date.slice(0, 4)
+    if (!groups.has(year)) groups.set(year, { year, items: [] })
+    groups.get(year).items.push(post)
+  }
+  return [...groups.values()]
+})
+const readFilters = () => {
+  query.value = typeof route.query.q === 'string' ? route.query.q : ''
+  category.value = categories.includes(route.query.category) ? route.query.category : '全部'
 }
+// Static HTML contains the full archive; restore query state after hydration.
+onMounted(readFilters)
+watch(() => route.query, readFilters)
+const setFilters = (value, selected) => {
+  query.value = value
+  category.value = selected
+  router.replace({
+    query: {
+      ...route.query,
+      q: value || undefined,
+      category: selected === '全部' ? undefined : selected,
+    },
+  })
+}
+const resetFilters = () => setFilters('', '全部')
 </script>

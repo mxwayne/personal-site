@@ -7,7 +7,7 @@
           ><span>{{ post.category }}</span>
         </div>
         <div class="post-summary">
-          <h2>{{ post.title }}</h2>
+          <component :is="`h${headingLevel}`">{{ post.title }}</component>
           <p>{{ post.summary }}</p>
         </div>
         <span class="post-read">阅读文章<span aria-hidden="true"> ↗</span></span>
@@ -17,5 +17,8 @@
 </template>
 <script setup>
 import { articlePath, formatDate } from '@/content/posts'
-defineProps({ items: { type: Array, required: true } })
+defineProps({
+  items: { type: Array, required: true },
+  headingLevel: { type: Number, default: 2 },
+})
 </script>

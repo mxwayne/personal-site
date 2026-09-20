@@ -45,7 +45,7 @@
         <h2 id="recent-title">最近写下的</h2>
         <RouterLink to="/writing">全部文章</RouterLink>
       </div>
-      <PostList :items="posts.slice(0, 2)" />
+      <PostList :items="posts.slice(0, 2)" :heading-level="3" />
     </section>
     <section class="home-section" aria-labelledby="photos-title">
       <div class="section-heading">

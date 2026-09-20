@@ -23,7 +23,18 @@
     <!-- eslint-enable vue/no-v-html -->
     <footer class="article-footer">
       <p>写于 {{ formatDate(post.date) }} · {{ site.name }}</p>
-      <RouterLink to="/writing">继续阅读其他文章</RouterLink>
+      <RouterLink to="/writing">返回文章归档</RouterLink>
+      <nav v-if="adjacent.length" class="article-next" aria-label="继续阅读">
+        <h2>继续阅读</h2>
+        <ul>
+          <li v-for="item in adjacent" :key="item.post.slug">
+            <RouterLink :to="articlePath(item.post)">
+              <span>{{ item.label }} · {{ formatDate(item.post.date) }}</span>
+              <strong>{{ item.post.title }}</strong>
+            </RouterLink>
+          </li>
+        </ul>
+      </nav>
     </footer>
   </article>
   <NotFound v-else />
@@ -31,9 +42,17 @@
 <script setup>
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
-import { findPost, formatDate } from '@/content/posts'
+import { posts, findPost, formatDate, articlePath } from '@/content/posts'
 import { site } from '@/content/site'
 import NotFound from '@/views/NotFound.vue'
 const route = useRoute()
 const post = computed(() => findPost(route.params.slug))
+const adjacent = computed(() => {
+  const index = posts.findIndex(item => item.slug === post.value?.slug)
+  if (index < 0) return []
+  return [
+    { label: '较新的文章', post: posts[index - 1] },
+    { label: '较早的文章', post: posts[index + 1] },
+  ].filter(item => item.post)
+})
 </script>

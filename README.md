@@ -18,7 +18,7 @@ npm run check-all  # lint、类型检查、测试、生产构建
 npm run preview   # 预览 dist
 ```
 
-构建命令为 `npm run build`，产物为 `dist/`。Vite 先构建浏览器资源，再复用 Vue 页面生成静态 HTML，当前包含六个主页面与五篇公开文章。页面标题、摘要和正文直接包含在 HTML 中，加载后由 Vue 接管搜索、筛选和作品查看。无需线上服务端进程或新依赖。
+构建命令为 `npm run build`，产物为 `dist/`。Vite 先构建浏览器资源，再复用 Vue 页面生成静态 HTML，当前包含六个主页面与六篇公开文章。页面标题、摘要和正文直接包含在 HTML 中，加载后由 Vue 接管搜索、筛选和作品查看。无需线上服务端进程或新依赖。
 
 Vercel 配置使用 `cleanUrls` 提供无 `.html` 后缀的地址，取消全站 SPA 回退，并生成 `404.html`。固定历史地址生成兼容页面，`/articles/:slug` 与带 `type=models` 的 `/works` 配置永久重定向。普通 Vite preview 不模拟 Vercel 的 HTTP 状态码与重定向规则，正式发布前仍需在托管环境验收旧链接和 HTTP 404。
 
@@ -48,7 +48,7 @@ draft: true
 ---
 ```
 
-准备公开时设为 `draft: false`。日期必须加引号；重复 slug、无效日期和缺失字段会阻止构建。文章使用 `/writing/:slug`，历史文章地址保留跳转。Markdown 不接受原始 HTML。二级标题自动生成文章目录，所有标题生成唯一锚点；修改标题会改变对应锚点。
+准备公开时设为 `draft: false`。日期必须加引号；重复 slug、无效日期和缺失字段会阻止构建。文章使用 `/writing/:slug`，历史文章地址保留跳转。Markdown 不接受原始 HTML。二级标题自动生成文章目录，所有标题生成唯一锚点；修改标题会改变对应锚点。文章归档按年份自动分组，搜索与分类保存在地址参数 `q` / `category` 中；刷新或浏览器返回可恢复。文章末尾按归档顺序提供相邻文章入口，无需手动维护。
 
 网页图片放在 `public/images/portfolio/`，优先 WebP；视频放在 `public/media/`，按需播放。不要把原始大图、重复视频和构建产物提交进仓库。保留原片应使用独立的素材归档。
 

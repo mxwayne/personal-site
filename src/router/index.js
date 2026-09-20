@@ -72,6 +72,7 @@ export function createSiteRouter() {
     routes,
     async scrollBehavior(to, from, savedPosition) {
       if (savedPosition) return savedPosition
+      if (to.path === from.path && to.hash === from.hash) return false
       if (to.hash) {
         // Initial navigation resolves before main.ts mounts the page.
         await new Promise(resolve => requestAnimationFrame(resolve))
