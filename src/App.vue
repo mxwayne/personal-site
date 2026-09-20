@@ -14,12 +14,32 @@
   <Footer />
 </template>
 <script setup>
-import { onErrorCaptured, ref } from 'vue'
-import { RouterView } from 'vue-router'
+import { nextTick, onErrorCaptured, onUnmounted, ref, watch } from 'vue'
+import { RouterView, useRoute, useRouter } from 'vue-router'
 import Header from '@/components/layout/Header.vue'
 import Footer from '@/components/layout/Footer.vue'
-const pageError = ref(false)
-const reload = () => window.location.reload()
+const props = defineProps({ initialLoadError: Boolean })
+const pageError = ref(props.initialLoadError)
+const route = useRoute()
+const router = useRouter()
+let retryPath = ''
+const reload = () => window.location.assign(retryPath || window.location.href)
+const stopErrorListener = router.onError((_error, to) => {
+  retryPath = to.fullPath
+  pageError.value = true
+  nextTick(() => document.getElementById('main-content')?.focus({ preventScroll: true }))
+})
+onUnmounted(stopErrorListener)
+watch(
+  () => route.path,
+  async () => {
+    pageError.value = false
+    retryPath = ''
+    await nextTick()
+    document.getElementById('main-content')?.focus({ preventScroll: true })
+  },
+  { flush: 'post' }
+)
 onErrorCaptured(() => {
   pageError.value = true
   return false

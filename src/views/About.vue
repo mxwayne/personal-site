@@ -6,7 +6,7 @@
     </header>
     <div class="about-layout">
       <figure class="about-portrait">
-        <img :src="site.portrait" :alt="`${site.name} 的个人照片`" width="640" height="800" />
+        <img :src="site.portrait" :alt="`${site.name} 的个人照片`" width="1024" height="1024" />
         <figcaption>{{ site.name }} · {{ site.location }}</figcaption>
       </figure>
       <div class="about-copy prose">

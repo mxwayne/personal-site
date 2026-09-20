@@ -25,13 +25,25 @@ test('renders Markdown without executing embedded HTML or JavaScript links', () 
   const post = parseArticle(
     source(
       {},
-      '## 标题\n\n<script>alert(1)</script>\n\n[危险](javascript:alert(1))\n\n![图片](/images/example.webp)'
+      '## 标题\n\n<script>alert(1)</script>\n\n[危险](javascript:alert(1))\n\n![图片](/images/projects/openflow.webp)'
     ),
     'test.md'
   )
   assert.match(post.html, /<h2 id="section-标题">标题<\/h2>/)
   assert.doesNotMatch(post.html, /<script>|href="javascript:/)
   assert.match(post.html, /loading="lazy"/)
+  assert.match(post.html, /width="1500" height="940"/)
+})
+
+test('missing or escaping local article images fail with an actionable filename', () => {
+  assert.throws(
+    () => parseArticle(source({}, '![图片](/images/missing.webp)'), 'broken-image.md'),
+    /broken-image.md: 无法读取图片/
+  )
+  assert.throws(
+    () => parseArticle(source({}, '![图片](/images/../../package.json)'), 'escape.md'),
+    /escape.md: 图片路径超出 public/
+  )
 })
 
 test('rejects bad dates, missing draft state, unsafe slugs and empty content', () => {

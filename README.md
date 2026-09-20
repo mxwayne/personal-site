@@ -39,7 +39,7 @@ Vercel 配置使用 `cleanUrls` 提供无 `.html` 后缀的地址，取消全站
 ## 更新内容
 
 - 个人简介、技能和联系方式：`src/content/site.ts`
-- 项目：`src/content/projects.ts`；每项指定 `group`（`products` 产品与工具、`explorations` 早期探索、`creative` 创作记录），`featured` 控制首页精选，截图和网站链接可选。
+- 项目：`src/content/projects.ts`；每项指定 `group`（`products` 产品与工具、`explorations` 早期探索、`creative` 创作记录），`featured` 控制首页精选，截图和网站链接可选；添加封面时填写实际的 `coverWidth` / `coverHeight`，检查会核对尺寸。
 - 摄影：`src/content/photography.json`；添加唯一 ID、标题、分类和图片路径，分类自动生成。
 - Blender 作品图片与视频：`src/content/visual-studies.json`；保留课程练习/独立创作的区分。
 - 文章：在 `src/content/writing/` 新增 Markdown，填写以下元数据后写正文。
@@ -56,7 +56,7 @@ draft: true
 ---
 ```
 
-准备公开时设为 `draft: false`。日期必须加引号；重复 slug、无效日期和缺失字段会阻止构建。文章使用 `/writing/:slug`，历史文章地址保留跳转。Markdown 不接受原始 HTML。二级标题自动生成文章目录，所有标题生成唯一锚点；修改标题会改变对应锚点。文章归档按年份自动分组，搜索与分类保存在地址参数 `q` / `category` 中；刷新或浏览器返回可恢复。文章末尾按归档顺序提供相邻文章入口，无需手动维护。
+准备公开时设为 `draft: false`。日期必须加引号；重复 slug、无效日期和缺失字段会阻止构建。文章使用 `/writing/:slug`，历史文章地址保留跳转。Markdown 不接受原始 HTML。正文中 `/images/` 下的本地图片会在构建时自动读取宽高，预留加载空间；图片丢失、无法读取尺寸或路径越界会指出文章文件并阻止构建。尺寸读取只在构建时运行，不增加浏览器依赖。二级标题自动生成文章目录，所有标题生成唯一锚点；修改标题会改变对应锚点。文章归档按年份自动分组，搜索与分类保存在地址参数 `q` / `category` 中；刷新或浏览器返回可恢复。文章末尾按归档顺序提供相邻文章入口，无需手动维护。
 
 网页图片放在 `public/images/portfolio/`，优先 WebP；视频放在 `public/media/`，按需播放。不要把原始大图、重复视频和构建产物提交进仓库。保留原片应使用独立的素材归档。
 

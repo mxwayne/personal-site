@@ -2,17 +2,33 @@ import { readFileSync, readdirSync } from 'node:fs'
 import { resolve } from 'node:path'
 import matter from 'gray-matter'
 import MarkdownIt from 'markdown-it'
+import { imageSize } from 'image-size'
 
 // Only repository-authored Markdown enters this renderer. Raw HTML is disabled.
 const markdown = new MarkdownIt({ html: false, linkify: true })
 const imageRule = markdown.renderer.rules.image
 markdown.renderer.rules.image = (tokens, index, options, env, renderer) => {
-  tokens[index].attrSet('loading', 'lazy')
-  tokens[index].attrSet('decoding', 'async')
+  const token = tokens[index]
+  token.attrSet('loading', 'lazy')
+  token.attrSet('decoding', 'async')
+  const src = token.attrGet('src')
+  if (src.startsWith('/images/')) {
+    const root = resolve(env.publicDirectory)
+    const path = resolve(root, decodeURIComponent(src.split(/[?#]/)[0]).slice(1))
+    if (!path.startsWith(root + '/')) throw new Error(`${env.filename}: 图片路径超出 public`)
+    try {
+      const { width, height } = imageSize(readFileSync(path))
+      if (!width || !height) throw new Error('图片尺寸无效')
+      token.attrSet('width', String(width))
+      token.attrSet('height', String(height))
+    } catch (error) {
+      throw new Error(`${env.filename}: 无法读取图片 ${src}`, { cause: error })
+    }
+  }
   return imageRule(tokens, index, options, env, renderer)
 }
 
-export function parseArticle(source, filename) {
+export function parseArticle(source, filename, publicDirectory = resolve('public')) {
   const { data, content } = matter(source)
   const fail = message => {
     throw new Error(`${filename}: ${message}`)
@@ -76,7 +92,7 @@ export function parseArticle(source, filename) {
     legacyId: data.legacyId,
     cover: data.cover,
     readingMinutes: Math.max(1, Math.ceil(content.replace(/\s/g, '').length / 450)),
-    html: markdown.renderer.render(tokens, markdown.options, {}),
+    html: markdown.renderer.render(tokens, markdown.options, { filename, publicDirectory }),
   }
 }
 

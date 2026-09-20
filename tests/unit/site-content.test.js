@@ -5,6 +5,7 @@ import { resolve } from 'node:path'
 import { projects } from '../../src/content/projects.ts'
 import { site } from '../../src/content/site.ts'
 import { readArticles } from '../../scripts/blog-content.js'
+import { imageSize } from 'image-size'
 
 const photos = JSON.parse(readFileSync('src/content/photography.json', 'utf8'))
 const studies = JSON.parse(readFileSync('src/content/visual-studies.json', 'utf8'))
@@ -33,6 +34,11 @@ test('all content links and media resolve, with unique project and work identifi
   assert.ok(projects.filter(project => project.featured).length >= 3)
   for (const project of projects) {
     assert.ok(project.name && project.description && project.status && project.stack.length)
+    if (project.cover) {
+      const { width, height } = imageSize(readFileSync(resolve('public', project.cover.slice(1))))
+      assert.equal(project.coverWidth, width, `${project.id}: incorrect cover width`)
+      assert.equal(project.coverHeight, height, `${project.id}: incorrect cover height`)
+    }
     for (const url of [project.github, project.website, project.writing, project.cover].filter(
       Boolean
     )) {

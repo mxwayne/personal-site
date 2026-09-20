@@ -8,31 +8,50 @@ export const routes = [
     path: '/about',
     name: 'about',
     component: () => import('@/views/About.vue'),
-    meta: { title: '关于我' },
+    meta: {
+      title: '关于我',
+      description:
+        '认识 Wayne：全职 Vibe Builder，从视觉设计出发，与 AI 一起构建实用产品，也用摄影记录日常。',
+    },
   },
   {
     path: '/projects',
     name: 'projects',
     component: () => import('@/views/Projects.vue'),
-    meta: { title: '项目' },
+    meta: {
+      title: '项目',
+      description:
+        'Wayne 的产品、工具与创作记录：OpenFlow、Agent Pulse、Tango、POPO，以及设计与 Blender 练习。',
+    },
   },
   {
     path: '/photography',
     name: 'photography',
     component: () => import('@/views/Photography.vue'),
-    meta: { title: '摄影' },
+    meta: {
+      title: '摄影',
+      description: 'Wayne 的摄影作品：自然、城市，以及日常里值得停留的瞬间。',
+    },
   },
   {
     path: '/writing',
     name: 'writing',
     component: () => import('@/views/Writing.vue'),
-    meta: { title: '文章' },
+    meta: {
+      title: '文章',
+      description:
+        'Wayne 的文章归档：记录从想法到实现的项目取舍、开发过程，以及摄影与创作中的思考。',
+    },
   },
   {
     path: '/contact',
     name: 'contact',
     component: () => import('@/views/Contact.vue'),
-    meta: { title: '联系' },
+    meta: {
+      title: '联系',
+      description:
+        '通过邮件或社交平台联系 Wayne，聊聊产品构建、AI 工具，或分享一个值得动手实现的想法。',
+    },
   },
   {
     path: '/writing/:slug',

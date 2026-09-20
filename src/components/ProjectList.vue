@@ -27,8 +27,8 @@
         <img
           :src="project.cover"
           :alt="project.coverAlt || project.name"
-          width="800"
-          height="600"
+          :width="project.coverWidth"
+          :height="project.coverHeight"
           loading="lazy"
           decoding="async"
         />

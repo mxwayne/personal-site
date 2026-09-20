@@ -7,6 +7,8 @@ export interface Project {
   featured: boolean
   group: 'products' | 'explorations' | 'creative'
   cover?: string
+  coverWidth?: number
+  coverHeight?: number
   coverAlt?: string
   coverCaption?: string
   github?: string
@@ -29,6 +31,8 @@ export const projects: Project[] = [
     github: 'https://github.com/mxwayne/OpenFlow',
     writing: '/writing/openflow',
     cover: '/images/projects/openflow.webp',
+    coverWidth: 1500,
+    coverHeight: 940,
     coverAlt: 'OpenFlow 需求校验与命名工作流的演示界面',
     coverCaption: 'Design 界面 · 演示数据',
   },
@@ -43,6 +47,8 @@ export const projects: Project[] = [
     featured: true,
     writing: '/writing/agent-pulse',
     cover: '/images/projects/agent-pulse.webp',
+    coverWidth: 982,
+    coverHeight: 722,
     coverAlt: 'Agent Pulse 任务状态与灯效的独立演示界面',
     coverCaption: 'Design 界面 · 演示数据',
   },
@@ -120,6 +126,8 @@ export const projects: Project[] = [
     status: '作品集',
     featured: false,
     cover: '/images/portfolio/original-2.webp',
+    coverWidth: 1600,
+    coverHeight: 1200,
     coverAlt: '独立创作的梦幻海岛场景渲染',
     writing: '/writing/3d-modeling-journey',
   },
