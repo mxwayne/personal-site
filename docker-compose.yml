@@ -1,0 +1,13 @@
+# Local preview: `npm run docker:up`, then open http://127.0.0.1:8090
+# Override the port with WEBLOG_PORT=9000 npm run docker:up
+services:
+  weblog:
+    build:
+      context: .
+      args:
+        VITE_SITE_URL: ${VITE_SITE_URL:-}
+    image: weblog:local
+    container_name: weblog
+    ports:
+      - '127.0.0.1:${WEBLOG_PORT:-8090}:80'
+    restart: unless-stopped

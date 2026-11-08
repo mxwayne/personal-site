@@ -1,0 +1,13 @@
+node_modules
+dist
+.git
+.claude
+.vercel
+.vscode
+.idea
+.env*
+*.log
+.DS_Store
+coverage
+Dockerfile
+docker-compose.yml

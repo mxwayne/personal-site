@@ -11,7 +11,10 @@
     "type-check": "vue-tsc --noEmit",
     "test": "node --test tests/unit/*.test.js",
     "check-all": "npm run lint && npm run type-check && npm test && npm run build && npm run verify:build",
-    "verify:build": "node scripts/verify-build.js && node --test tests/build/*.test.js"
+    "verify:build": "node scripts/verify-build.js && node --test tests/build/*.test.js",
+    "docker:up": "docker compose up -d --build",
+    "docker:down": "docker compose down",
+    "docker:logs": "docker compose logs -f weblog"
   },
   "dependencies": {
     "vue": "^3.5.17",
