@@ -84,6 +84,46 @@ export const projects: Project[] = [
     featured: false,
   },
   {
+    id: 'mplus-reminder',
+    group: 'products',
+    name: 'M+提醒',
+    description:
+      '盯住素材审核里的“不通过”。在 Windows 桌面只读监测广告平台的人工审核节点，按组和游戏筛选范围，用悬浮窗、声音和系统通知第一时间提醒。',
+    stack: ['Electron', 'React', 'Windows'],
+    status: '内部工具',
+    featured: false,
+  },
+  {
+    id: 'gamebrainos',
+    group: 'products',
+    name: 'GameBrainOS',
+    description:
+      '为游戏买量团队做的创意生产系统。把周计划、任务看板、脚本与图片生成、审核反馈和游戏知识库串成一条流程，让每批素材的过审经验沉淀下来。',
+    stack: ['React', 'Python', 'SQLite', 'ChromaDB', 'AI 生成'],
+    status: '团队内网使用',
+    featured: false,
+  },
+  {
+    id: 'datum',
+    group: 'explorations',
+    name: 'Datum',
+    description:
+      '本地优先的个人数据底座。每条事实都有版本、当前状态和可审计的历史，修改只由本人确认，为之后受控地开放给 AI 使用打基础。',
+    stack: ['Next.js', 'TypeScript', 'PostgreSQL', 'MCP'],
+    status: '早期开发 · V0.2',
+    featured: false,
+  },
+  {
+    id: 'personal-workbench',
+    group: 'explorations',
+    name: '个人工作台',
+    description:
+      '建立在 Datum 之上的日常入口。网页端管理项目、灵感与提醒；Hermes 插件记录饮食、健身与记账，支持微信截图本地识别后由本人确认入账。',
+    stack: ['React', 'Python', 'Swift OCR', 'Hermes 插件'],
+    status: '个人试用',
+    featured: false,
+  },
+  {
     id: 'design-system',
     group: 'explorations',
     name: 'DesignSystem',
