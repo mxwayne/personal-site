@@ -18,6 +18,13 @@
           <a :href="`mailto:${site.email}`">Email</a>
           <RouterLink to="/about">关于我</RouterLink>
         </div>
+        <div v-if="nowProject" class="now-line">
+          <span class="now-label">最近在做</span>
+          <span
+            ><RouterLink :to="`/projects#${nowProject.id}`">{{ nowProject.name }}</RouterLink
+            >：{{ site.now.text }}</span
+          >
+        </div>
       </div>
       <figure class="home-photo">
         <img
@@ -35,10 +42,7 @@
         <h2 id="projects-title">精选项目</h2>
         <RouterLink to="/projects">全部项目</RouterLink>
       </div>
-      <ProjectList
-        :items="projects.filter(project => project.featured).slice(0, 4)"
-        :heading-level="3"
-      />
+      <FeaturedProjects :items="projects.filter(project => project.featured)" />
     </section>
     <section class="home-section" aria-labelledby="recent-title">
       <div class="section-heading">
@@ -63,11 +67,12 @@
   </div>
 </template>
 <script setup>
-import ProjectList from '@/components/ProjectList.vue'
+import FeaturedProjects from '@/components/FeaturedProjects.vue'
 import PostList from '@/components/blog/PostList.vue'
 import { posts } from '@/content/posts'
 import { site } from '@/content/site'
 import { projects } from '@/content/projects'
 import photography from '@/content/photography.json'
+const nowProject = projects.find(project => project.id === site.now.project)
 const featuredPhotos = [photography.photos[0], photography.photos[2]]
 </script>

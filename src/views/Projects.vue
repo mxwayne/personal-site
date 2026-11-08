@@ -4,23 +4,35 @@
       <h1>项目</h1>
       <p>从工作里的重复步骤，到生活里的小需求。这些是我正在构建的工具，以及一路留下的创作记录。</p>
     </header>
-    <nav class="project-jump-links" aria-label="项目分组">
-      <a v-for="group in projectGroups" :key="group.id" :href="`#${group.id}`">{{ group.title }}</a>
-    </nav>
+    <div class="filter-group project-filter" role="group" aria-label="按分组筛选项目">
+      <button
+        v-for="option in options"
+        :key="option.id"
+        :aria-pressed="selected === option.id"
+        @click="select(option.id)"
+      >
+        {{ option.title }}<span class="filter-count">{{ option.count }}</span>
+      </button>
+    </div>
     <section
-      v-for="group in projectGroups"
+      v-for="group in visibleGroups"
       :key="group.id"
       class="project-group"
       :aria-labelledby="group.id"
     >
       <h2 :id="group.id">{{ group.title }}</h2>
       <p>{{ group.description }}</p>
-      <ProjectList
-        :items="projects.filter(project => project.group === group.id)"
-        :heading-level="3"
-      />
+      <ul class="project-grid">
+        <li v-for="project in group.items" :key="project.id">
+          <ProjectCard :project="project" />
+        </li>
+      </ul>
     </section>
-    <section class="project-gallery" aria-labelledby="studies-title">
+    <section
+      v-if="selected === 'all' || selected === 'creative'"
+      class="project-gallery"
+      aria-labelledby="studies-title"
+    >
       <h2 id="studies-title">Blender 作品记录</h2>
       <p>课程练习与独立创作分别标注，点击作品查看图片或视频。</p>
       <MediaGallery :items="studies" label="创作作品" filter-key="kind" />
@@ -28,8 +40,38 @@
   </div>
 </template>
 <script setup>
-import ProjectList from '@/components/ProjectList.vue'
+import { computed, onMounted, ref, watch } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+import ProjectCard from '@/components/ProjectCard.vue'
 import MediaGallery from '@/components/MediaGallery.vue'
 import { projects, projectGroups } from '@/content/projects'
 import studies from '@/content/visual-studies.json'
+
+const route = useRoute()
+const router = useRouter()
+const groups = projectGroups.map(group => ({
+  ...group,
+  items: projects.filter(project => project.group === group.id),
+}))
+const options = [
+  { id: 'all', title: '全部', count: projects.length },
+  ...groups.map(group => ({ id: group.id, title: group.title, count: group.items.length })),
+]
+const selected = ref('all')
+const visibleGroups = computed(() =>
+  selected.value === 'all' ? groups : groups.filter(group => group.id === selected.value)
+)
+
+// Static HTML lists every group; restore ?group= after hydration.
+const readGroup = () => {
+  const value = route.query.group
+  selected.value = options.some(option => option.id === value) ? value : 'all'
+}
+onMounted(readGroup)
+watch(() => route.query.group, readGroup)
+
+const select = id => {
+  selected.value = id
+  router.replace({ query: { ...route.query, group: id === 'all' ? undefined : id }, hash: '' })
+}
 </script>

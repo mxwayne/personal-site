@@ -178,3 +178,40 @@ export const projectGroups = [
   { id: 'explorations', title: '早期探索', description: '还在成形的想法，以及早期的开发记录。' },
   { id: 'creative', title: '创作记录', description: '设计、建模与视觉表达的练习。' },
 ] as const
+
+export type Tone = 'blue' | 'teal' | 'green' | 'amber' | 'orange' | 'violet' | 'slate'
+export type ProjectStage = 'active' | 'in-use' | 'building' | 'archived'
+
+// Generated covers take their color from the first stack entry with a known family.
+const stackTones: Record<string, Tone> = {
+  Electron: 'teal',
+  React: 'blue',
+  SwiftUI: 'orange',
+  Swift: 'orange',
+  'Next.js': 'violet',
+  Vue: 'green',
+  Blender: 'amber',
+}
+
+const stageTones: Record<ProjectStage, Tone> = {
+  active: 'green',
+  'in-use': 'blue',
+  building: 'amber',
+  archived: 'slate',
+}
+
+export const stackTone = (project: Project): Tone =>
+  project.stack.map(item => stackTones[item]).find(Boolean) ?? 'slate'
+
+export const projectInitial = (project: Project) => Array.from(project.name)[0].toUpperCase()
+
+// Status stays free text for readers; the stage only drives the tag color.
+export function projectStage(project: Project): ProjectStage {
+  const { status } = project
+  if (/持续/.test(status)) return 'active'
+  if (/试用|内网|内部/.test(status)) return 'in-use'
+  if (/开发中|早期/.test(status)) return 'building'
+  return 'archived'
+}
+
+export const stageTone = (project: Project): Tone => stageTones[projectStage(project)]

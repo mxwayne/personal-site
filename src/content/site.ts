@@ -5,6 +5,11 @@ export const site = {
   introduction: ['把想法做成', '用得上的工具。'],
   direction: '全职 Vibe Builder，以设计为起点，与 AI 一起构建产品。',
   location: '四川，成都',
+  // Shown under the home intro. `project` must match an id in projects.ts.
+  now: {
+    project: 'datum',
+    text: '本地优先的个人数据底座，正在做 V0.2；个人工作台也在它之上试用中。',
+  },
   portrait: '/images/portfolio/portrait.webp',
   email: 'mengxw.edit@gmail.com',
   github: 'https://github.com/mxwayne',

@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { projects } from '../../src/content/projects.ts'
+import { projects, projectStage, stackTone } from '../../src/content/projects.ts'
 import { site } from '../../src/content/site.ts'
 import { readArticles } from '../../scripts/blog-content.js'
 import { imageSize } from 'image-size'
@@ -72,4 +72,18 @@ test('web media is optimized and every public asset is used by site content', ()
     assert.match(path, /\.(webp|mp4)$/)
     assert.ok(referenced.includes(path.slice('public'.length)), `Unused public asset: ${path}`)
   }
+})
+
+test('project tags and generated covers resolve, and the home "now" line points at a project', () => {
+  const stages = new Set(projects.map(projectStage))
+  for (const stage of ['active', 'in-use', 'building']) assert.ok(stages.has(stage), stage)
+  assert.equal(projectStage({ status: '持续开发' }), 'active')
+  assert.equal(projectStage({ status: '团队内网使用' }), 'in-use')
+  assert.equal(projectStage({ status: '早期开发 · V0.2' }), 'building')
+  assert.equal(projectStage({ status: '作品集' }), 'archived')
+  for (const project of projects.filter(project => !project.cover)) {
+    assert.notEqual(stackTone(project), 'slate', `${project.id}: no stack color for generated cover`)
+  }
+  assert.ok(projects.some(project => project.id === site.now.project), 'site.now.project is unknown')
+  assert.ok(site.now.text)
 })

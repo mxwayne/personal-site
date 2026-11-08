@@ -1,17 +1,19 @@
 <template>
-  <header class="site-header page-shell">
-    <RouterLink to="/" class="brand" :aria-label="`${site.name}，返回首页`">{{
-      site.name
-    }}</RouterLink>
-    <nav aria-label="主导航">
-      <RouterLink to="/about">关于</RouterLink>
-      <RouterLink to="/projects">项目</RouterLink>
-      <RouterLink to="/photography">摄影</RouterLink>
-      <RouterLink to="/writing" :class="{ 'router-link-active': $route.name === 'article' }"
-        >文章</RouterLink
-      >
-      <RouterLink to="/contact">联系</RouterLink>
-    </nav>
+  <header class="site-header">
+    <div class="site-header-inner page-shell">
+      <RouterLink to="/" class="brand" :aria-label="`${site.name}，返回首页`">{{
+        site.name
+      }}</RouterLink>
+      <nav class="site-nav" aria-label="主导航">
+        <RouterLink to="/about">关于</RouterLink>
+        <RouterLink to="/projects">项目</RouterLink>
+        <RouterLink to="/photography">摄影</RouterLink>
+        <RouterLink to="/writing" :class="{ 'router-link-active': $route.name === 'article' }"
+          >文章</RouterLink
+        >
+        <RouterLink to="/contact">联系</RouterLink>
+      </nav>
+    </div>
   </header>
 </template>
 <script setup>

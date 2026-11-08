@@ -91,13 +91,15 @@ export function createSiteRouter() {
     routes,
     async scrollBehavior(to, from, savedPosition) {
       if (savedPosition) return savedPosition
-      if (to.path === from.path && to.hash === from.hash) return false
+      // Query-only updates (filters) and dropping a hash keep the reader in place.
+      if (to.path === from.path && (to.hash === from.hash || !to.hash)) return false
       if (to.hash) {
         // Initial navigation resolves before main.ts mounts the page.
         await new Promise(resolve => requestAnimationFrame(resolve))
         try {
           const el = document.getElementById(decodeURIComponent(to.hash.slice(1)))
-          if (el) return { el, top: 24 }
+          // Clear the 64px sticky header (--header-height) plus breathing room.
+          if (el) return { el, top: 80 }
         } catch {
           /* A malformed URL fragment should not break navigation. */
         }

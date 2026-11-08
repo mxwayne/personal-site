@@ -1,0 +1,122 @@
+/* Design tokens: every color, type size, spacing step and radius used by the site. */
+@layer tokens {
+  :root {
+    color-scheme: light dark;
+
+    /* Type */
+    --font-sans:
+      'PingFang SC', 'HarmonyOS Sans SC', 'HarmonyOS Sans', 'Source Han Sans SC',
+      'Noto Sans CJK SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, -apple-system,
+      'Helvetica Neue', Arial, sans-serif;
+    --font-brand: Georgia, 'Times New Roman', 'Songti SC', serif;
+    --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+    --text-xs: 0.75rem; /* 12 */
+    --text-sm: 0.8125rem; /* 13 */
+    --text-ui: 0.875rem; /* 14 */
+    --text-body-sm: 0.9375rem; /* 15 */
+    --text-base: 1rem; /* 16 */
+    --text-lead: 1.0625rem; /* 17 */
+    --text-lg: 1.125rem; /* 18 */
+    --text-xl: 1.25rem; /* 20 */
+    --text-2xl: 1.5rem; /* 24 */
+    --text-3xl: 1.625rem; /* 26 */
+    --text-h1: clamp(2rem, 4vw, 2.8rem);
+    --text-display: clamp(2.25rem, 5vw, 3.6rem);
+
+    --leading-tight: 1.3;
+    --leading-ui: 1.5;
+    --leading-body: 1.8;
+    --weight-medium: 500;
+    --weight-bold: 600;
+
+    /* Space (4px base) */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
+    --space-7: 28px;
+    --space-8: 32px;
+    --space-10: 40px;
+    --space-12: 48px;
+    --space-14: 56px;
+    --space-16: 64px;
+    --space-18: 72px;
+    --space-20: 80px;
+    --space-24: 96px;
+
+    /* Shape & layout */
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-pill: 999px;
+    --shell-width: 1120px;
+    --reading-width: 740px;
+    --shell-gutter: 80px;
+    --header-height: 64px;
+    --tap-size: 44px;
+    --duration: 160ms;
+
+    /* Color — light */
+    --bg: #fdfdfc;
+    --surface: #f1f4f4;
+    --ink: #24313a;
+    --muted: #5c6870;
+    --line: #dce2e4;
+    --line-strong: #8e9a9f;
+    --accent: #235a78;
+    --on-accent: #fdfdfc;
+    --on-ink: #fdfdfc;
+    --header-bg: rgb(253 253 252 / 0.8);
+    --backdrop: rgb(12 22 30 / 0.8);
+
+    /* Tones for generated covers and status tags: background / foreground pairs */
+    --tone-blue-bg: #e4edf3;
+    --tone-blue-fg: #235a78;
+    --tone-teal-bg: #e1efee;
+    --tone-teal-fg: #22625f;
+    --tone-green-bg: #e3f0e7;
+    --tone-green-fg: #2d6a45;
+    --tone-amber-bg: #f5ecda;
+    --tone-amber-fg: #81561a;
+    --tone-orange-bg: #f6e6dd;
+    --tone-orange-fg: #9a4a2c;
+    --tone-violet-bg: #ebe7f3;
+    --tone-violet-fg: #57498a;
+    --tone-slate-bg: #eaeeef;
+    --tone-slate-fg: #4e5b62;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121719;
+      --surface: #1b2225;
+      --ink: #e2e7e9;
+      --muted: #9ba7ad;
+      --line: #2a3438;
+      --line-strong: #5d6a70;
+      --accent: #84bad8;
+      --on-accent: #0f1416;
+      --on-ink: #121719;
+      --header-bg: rgb(18 23 25 / 0.78);
+      --backdrop: rgb(0 0 0 / 0.82);
+
+      --tone-blue-bg: #1a2a34;
+      --tone-blue-fg: #93c3de;
+      --tone-teal-bg: #172b2a;
+      --tone-teal-fg: #86cbc5;
+      --tone-green-bg: #182b1f;
+      --tone-green-fg: #8ccaa2;
+      --tone-amber-bg: #2f2618;
+      --tone-amber-fg: #e0b670;
+      --tone-orange-bg: #33221b;
+      --tone-orange-fg: #eba487;
+      --tone-violet-bg: #232035;
+      --tone-violet-fg: #b8aae6;
+      --tone-slate-bg: #20282b;
+      --tone-slate-fg: #aab5ba;
+    }
+  }
+}
