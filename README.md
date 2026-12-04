@@ -14,7 +14,7 @@ Node 24 / npm 11（版本见 `.nvmrc`）。
 nvm use
 npm ci
 npm run dev
-npm run check-all  # lint、类型检查、测试、生产构建及产物验收
+npm run check-all  # lint、格式检查、类型检查、测试、生产构建及产物验收
 npm run preview   # 预览 dist
 ```
 

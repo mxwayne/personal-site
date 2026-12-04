@@ -27,7 +27,8 @@ eslint.config.js / .prettierrc / tsconfig.json - lint、格式与类型检查配
 </config>
 
 <rules>
-完整检查：`npm run check-all`，依次执行 lint、类型检查、单元测试、构建和产物验收。
+完整检查：`npm run check-all`，依次执行 lint、格式检查、类型检查、单元测试、构建和产物验收。
+格式不通过时运行 `npm run format`。格式规则在 .prettierrc，检查范围是 src、scripts、tests 与根目录 js/ts。
 本地地址：dev `127.0.0.1:8080`，preview `127.0.0.1:4173`，Docker `127.0.0.1:8090`。
 端口被占用时启动失败。不要加命令行端口参数绕过 `vite.config.ts`。
 `/output` 是本地生成物目录（设计导出、生图结果），已忽略，不进入仓库。

@@ -32,7 +32,11 @@
     </div>
     <div class="archive-status">
       <p class="results-count" role="status">{{ filtered.length }} 篇文章</p>
-      <button v-if="filtered.length && (query || category !== '全部')" class="reset-filters" @click="resetFilters">
+      <button
+        v-if="filtered.length && (query || category !== '全部')"
+        class="reset-filters"
+        @click="resetFilters"
+      >
         清除筛选
       </button>
     </div>

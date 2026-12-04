@@ -89,8 +89,15 @@ test('project tags and generated covers resolve, and the home "now" line points 
   assert.equal(projectStage({ status: '早期开发 · V0.2' }), 'building')
   assert.equal(projectStage({ status: '作品集' }), 'archived')
   for (const project of projects.filter(project => !project.cover)) {
-    assert.notEqual(stackTone(project), 'slate', `${project.id}: no stack color for generated cover`)
+    assert.notEqual(
+      stackTone(project),
+      'slate',
+      `${project.id}: no stack color for generated cover`
+    )
   }
-  assert.ok(projects.some(project => project.id === site.now.project), 'site.now.project is unknown')
+  assert.ok(
+    projects.some(project => project.id === site.now.project),
+    'site.now.project is unknown'
+  )
   assert.ok(site.now.text)
 })

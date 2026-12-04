@@ -133,7 +133,11 @@ export function verifyBuild({
   const sitemapPath = resolve(root, 'sitemap.xml')
   assert.equal(existsSync(sitemapPath), Boolean(origin), 'Sitemap must match domain configuration')
   const robots = readFileSync(resolve(root, 'robots.txt'), 'utf8')
-  assert.match(robots, /^User-agent: \*\nAllow: \/\n/, 'robots.txt must allow fetching page directives')
+  assert.match(
+    robots,
+    /^User-agent: \*\nAllow: \/\n/,
+    'robots.txt must allow fetching page directives'
+  )
   if (origin) {
     const sitemap = readFileSync(sitemapPath, 'utf8')
     const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]).sort()
