@@ -1,0 +1,3 @@
+# Cloudflare 跳转规则。只在 Cloudflare 生效；本地 Docker 预览由 docker/nginx.conf 实现同样规则。
+# /works?type=models 不在此处：_redirects 不支持按查询参数匹配，预渲染的 works.html 由前端路由完成跳转。
+/articles/:slug  /writing/:slug  301

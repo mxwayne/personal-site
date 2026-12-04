@@ -1,0 +1,15 @@
+// Cloudflare Workers 静态资源部署配置。没有 Worker 脚本：dist 下的文件直接由边缘返回。
+// 跳转与响应头不在这里：它们写在 public/_redirects 与 public/_headers，构建时进入 dist。
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "personal-site",
+  // 不晚于 devDependencies 中 wrangler 自带运行时支持的日期，否则 wrangler dev 无法启动
+  "compatibility_date": "2026-11-18",
+  "assets": {
+    "directory": "./dist/",
+    // 未命中的地址返回 dist/404.html，状态码 404
+    "not_found_handling": "404-page",
+    // /about 返回 about.html；/about/ 与 /about.html 跳到 /about。与 nginx.conf 的行为一致
+    "html_handling": "drop-trailing-slash",
+  },
+}

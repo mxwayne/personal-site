@@ -3,7 +3,7 @@
 Wayne 的轻量个人主页：介绍自己，展示项目与摄影作品，保存写作记录，并提供联系方式。
 
 - 仓库：[mxwayne/personal-site](https://github.com/mxwayne/personal-site)
-- 本地地址：开发服务 `http://127.0.0.1:8080`（`npm run dev`）；产物预览 `http://127.0.0.1:4173`（`npm run preview`）；Docker 预览 `http://127.0.0.1:8090`（`npm run docker:up`）。端口在 `vite.config.ts` 中固定，被占用时启动失败，不自动换端口。本轮尚未发布新版，没有已确认的新版公开网址。
+- 本地地址：开发服务 `http://127.0.0.1:8080`（`npm run dev`）；产物预览 `http://127.0.0.1:4173`（`npm run preview`）；Docker 预览 `http://127.0.0.1:8090`（`npm run docker:up`）。端口在 `vite.config.ts` 中固定，被占用时启动失败，不自动换端口。线上地址见下方"部署"。
 - 技术栈：Vue 3、Vue Router、TypeScript 内容模型、Vite、CSS、Markdown。无需后端、数据库、账号或环境密钥。
 
 ## 运行与构建
@@ -20,7 +20,21 @@ npm run preview   # 预览 dist
 
 构建命令为 `npm run build`，产物为 `dist/`。Vite 先构建浏览器资源，再复用 Vue 页面生成静态 HTML，当前包含六个主页面与六篇公开文章。页面标题、摘要和正文直接包含在 HTML 中，加载后由 Vue 接管搜索、筛选和作品查看。无需线上服务端进程或新依赖。
 
-Vercel 配置使用 `cleanUrls` 提供无 `.html` 后缀的地址，取消全站 SPA 回退，并生成 `404.html`。固定历史地址生成兼容页面，`/articles/:slug` 与带 `type=models` 的 `/works` 配置永久重定向。普通 Vite preview 不模拟 Vercel 的 HTTP 状态码与重定向规则，正式发布前仍需在托管环境验收旧链接和 HTTP 404。
+## 部署（Cloudflare Workers）
+
+站点以 Workers 静态资源发布，没有 Worker 脚本。Cloudflare 连接本仓库的 `main` 分支，每次推送后自动执行：
+
+- 构建命令：`npm run build && npm run verify:build`。验收失败时不发布。
+- 部署命令：`npx wrangler deploy`，使用 `package.json` 中固定的 wrangler 版本。
+- Node 版本：读取 `.nvmrc`。
+
+托管规则分三个文件：
+
+- `wrangler.jsonc`：上传 `dist/`；地址去掉 `.html` 与末尾斜杠；未命中的地址返回 `404.html` 与 HTTP 404。
+- `public/_redirects`：`/articles/:slug` 301 到 `/writing/:slug`。`/works?type=models` 依赖查询参数，`_redirects` 不支持，由预渲染的 `works.html` 在浏览器端跳转。
+- `public/_headers`：`/assets/*` 永久缓存；全站 `nosniff` 与 `X-Frame-Options: DENY`。
+
+`docker/nginx.conf` 在本地复刻同样的规则。修改任一方时同步另一方。本地按 Cloudflare 规则预览：`npm run build && npx wrangler dev`。
 
 ## 正式域名与分享
 

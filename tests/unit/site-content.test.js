@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 依赖 src/content 的 projects、site、JSON 数据；依赖 scripts/blog-content.js；依赖 image-size
  * [OUTPUT]: 无导出。node:test 用例
- * [POS]: tests/unit 中内容完整性的测试：链接与媒体存在、id 唯一、public 只含 webp/mp4 且每个文件都被引用、now.project 有效。
+ * [POS]: tests/unit 中内容完整性的测试：链接与媒体存在、id 唯一、public 只含 webp/mp4 且每个文件都被引用（favicon.svg 与 Cloudflare 规则文件除外）、now.project 有效。
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
@@ -74,8 +74,10 @@ test('web media is optimized and every public asset is used by site content', ()
       const path = `${directory}/${entry.name}`
       return entry.isDirectory() ? visit(path) : [path]
     })
+  // 站点图标与 Cloudflare 托管规则文件不是内容媒体，不受格式与引用约束
+  const exempt = ['public/favicon.svg', 'public/_headers', 'public/_redirects']
   for (const path of visit('public')) {
-    if (path === 'public/favicon.svg') continue
+    if (exempt.includes(path)) continue
     assert.match(path, /\.(webp|mp4)$/)
     assert.ok(referenced.includes(path.slice('public'.length)), `Unused public asset: ${path}`)
   }
