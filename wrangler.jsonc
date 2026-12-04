@@ -5,6 +5,10 @@
   "name": "personal-site",
   // 不晚于 devDependencies 中 wrangler 自带运行时支持的日期，否则 wrangler dev 无法启动
   "compatibility_date": "2026-11-18",
+  // 正式域名未定：站点发布在 https://personal-site.mengxw-edit.workers.dev
+  "workers_dev": true,
+  // 非 main 分支的推送生成独立预览地址，不影响正式站
+  "preview_urls": true,
   "assets": {
     "directory": "./dist/",
     // 未命中的地址返回 dist/404.html，状态码 404

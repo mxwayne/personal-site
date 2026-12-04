@@ -32,7 +32,7 @@ eslint.config.js / .prettierrc / tsconfig.json - lint、格式与类型检查配
 格式不通过时运行 `npm run format`。格式规则在 .prettierrc，检查范围是 src、scripts、tests 与根目录 js/ts。
 本地地址：dev `127.0.0.1:8080`，preview `127.0.0.1:4173`，Docker `127.0.0.1:8090`。
 端口被占用时启动失败。不要加命令行端口参数绕过 `vite.config.ts`。
-部署：Cloudflare Workers Builds 监听 main，构建命令 `npm run build && npm run verify:build`，部署命令 `npx wrangler deploy`。
+部署：Cloudflare Workers Builds 监听 main，发布到 https://personal-site.mengxw-edit.workers.dev；非 main 分支生成预览地址；构建命令 `npm run build && npm run verify:build`，部署命令 `npx wrangler deploy`。
 托管规则改动时，同步修改 public/_redirects、public/_headers 与 docker/nginx.conf。
 `/output` 是本地生成物目录（设计导出、生图结果），已忽略，不进入仓库。
 `sites-personal/` 是独立 Git 仓库，由 `.git/info/exclude` 排除。本仓库的修改不同步到它。

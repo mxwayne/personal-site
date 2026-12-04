@@ -3,7 +3,7 @@
 Wayne 的轻量个人主页：介绍自己，展示项目与摄影作品，保存写作记录，并提供联系方式。
 
 - 仓库：[mxwayne/personal-site](https://github.com/mxwayne/personal-site)
-- 本地地址：开发服务 `http://127.0.0.1:8080`（`npm run dev`）；产物预览 `http://127.0.0.1:4173`（`npm run preview`）；Docker 预览 `http://127.0.0.1:8090`（`npm run docker:up`）。端口在 `vite.config.ts` 中固定，被占用时启动失败，不自动换端口。线上地址见下方"部署"。
+- 本地地址：开发服务 `http://127.0.0.1:8080`（`npm run dev`）；产物预览 `http://127.0.0.1:4173`（`npm run preview`）；Docker 预览 `http://127.0.0.1:8090`（`npm run docker:up`）。端口在 `vite.config.ts` 中固定，被占用时启动失败，不自动换端口。线上地址：https://personal-site.mengxw-edit.workers.dev（正式域名未定，页面为 noindex）。
 - 技术栈：Vue 3、Vue Router、TypeScript 内容模型、Vite、CSS、Markdown。无需后端、数据库、账号或环境密钥。
 
 ## 运行与构建
@@ -22,7 +22,7 @@ npm run preview   # 预览 dist
 
 ## 部署（Cloudflare Workers）
 
-站点以 Workers 静态资源发布，没有 Worker 脚本。Cloudflare 连接本仓库的 `main` 分支，每次推送后自动执行：
+站点以 Workers 静态资源发布在 `https://personal-site.mengxw-edit.workers.dev`，没有 Worker 脚本。Cloudflare 连接本仓库的 `main` 分支，每次推送后自动执行：
 
 - 构建命令：`npm run build && npm run verify:build`。验收失败时不发布。
 - 部署命令：`npx wrangler deploy`，使用 `package.json` 中固定的 wrangler 版本。
