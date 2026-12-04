@@ -1,3 +1,9 @@
+<!--
+  [INPUT]: 依赖 @/content/projects 的 projectInitial、stackTone、Project
+  [OUTPUT]: 组件，属性 project、eager
+  [POS]: components 中的项目封面。有 cover 时输出带宽高的 img；无 cover 时输出装饰性生成封面，颜色取自 stackTone。
+  [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+-->
 <template>
   <figure v-if="project.cover" class="project-cover">
     <img

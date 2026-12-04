@@ -1,3 +1,10 @@
+/**
+ * [INPUT]: 依赖 scripts/blog-content.js 的 parseArticle、readArticles
+ * [OUTPUT]: 无导出。node:test 用例
+ * [POS]: tests/unit 中文章管线的测试：front matter 校验、XSS 防护、图片越界、草稿排除、排序、slug 去重、锚点稳定。
+ * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+ */
+
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { mkdtempSync, writeFileSync, rmSync, readFileSync, existsSync } from 'node:fs'

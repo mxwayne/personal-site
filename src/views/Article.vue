@@ -1,3 +1,9 @@
+<!--
+  [INPUT]: 依赖 @/content/posts、@/content/site；依赖 NotFound 作为兜底
+  [OUTPUT]: 路由页面 /writing/:slug
+  [POS]: views 中的文章详情。v-html 只渲染构建期仓库 Markdown。h2 多于一个时显示目录。底部链接到相邻的较新与较早文章。
+  [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+-->
 <template>
   <article v-if="post" class="reading-page">
     <RouterLink to="/writing" class="back-link">返回全部文章</RouterLink>

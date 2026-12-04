@@ -1,3 +1,10 @@
+/**
+ * [INPUT]: 依赖 scripts/verify-build.js 的 verifyBuild；读取已构建的 dist
+ * [OUTPUT]: 无导出。node:test 用例
+ * [POS]: tests/build 中的故障注入测试。复制真实 dist 到临时目录后破坏它，证明 verifyBuild 会拦截。必须在 npm run build 之后运行，由 verify:build 调用。
+ * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+ */
+
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { cpSync, mkdtempSync, readFileSync, writeFileSync, rmSync } from 'node:fs'

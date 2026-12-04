@@ -1,4 +1,10 @@
-/* Reusable pieces: links, buttons, lists, cards, prose, galleries and dialogs. */
+/**
+ * [INPUT]: 依赖 tokens.css 的变量
+ * [OUTPUT]: 可复用部件类：链接、按钮、列表、卡片、正文 prose、画廊、对话框
+ * [POS]: styles 的 components 层，优先级最高。文件已超过 800 行，拆分时按部件分文件，并在 site.css 中保持同一层。
+ * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+ */
+
 @layer components {
   /* Links & buttons */
   .text-link {

@@ -1,3 +1,9 @@
+<!--
+  [INPUT]: 依赖 vue 的响应式 API；数据由调用方传入
+  [OUTPUT]: 组件，属性 items、label、filterKey
+  [POS]: components 中摄影页与项目页 Blender 区共用的画廊。按 filterKey 字段分类筛选。原生 dialog 显示大图或视频；视频 preload=none。打开时锁定 body 滚动，关闭后焦点回到触发按钮。
+  [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+-->
 <template>
   <div>
     <div class="filter-group" :aria-label="`${label}分类`">

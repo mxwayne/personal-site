@@ -1,3 +1,9 @@
+<!--
+  [INPUT]: 依赖 vue-router 的 RouterView、useRoute、useRouter；依赖 components/layout 的 Header、Footer
+  [OUTPUT]: 根组件，属性 initialLoadError
+  [POS]: 全站外壳：跳转链接、页头、main、页脚。路由分块加载失败或子组件抛错时，显示重新加载提示。每次路径变化后，把焦点移到 #main-content。
+  [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+-->
 <template>
   <a class="skip-link" href="#main-content">跳到主要内容</a>
   <Header />

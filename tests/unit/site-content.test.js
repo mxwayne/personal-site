@@ -1,3 +1,10 @@
+/**
+ * [INPUT]: 依赖 src/content 的 projects、site、JSON 数据；依赖 scripts/blog-content.js；依赖 image-size
+ * [OUTPUT]: 无导出。node:test 用例
+ * [POS]: tests/unit 中内容完整性的测试：链接与媒体存在、id 唯一、public 只含 webp/mp4 且每个文件都被引用、now.project 有效。
+ * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+ */
+
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'

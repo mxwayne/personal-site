@@ -1,3 +1,9 @@
+<!--
+  [INPUT]: 依赖 @/content/site 的 site
+  [OUTPUT]: 组件，无属性
+  [POS]: components/layout 中的全站页脚，由 App.vue 引用。
+  [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+-->
 <template>
   <footer class="site-footer page-shell">
     <p>© {{ new Date().getFullYear() }} {{ site.name }}</p>

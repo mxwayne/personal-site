@@ -1,4 +1,10 @@
-/* Design tokens: every color, type size, spacing step and radius used by the site. */
+/**
+ * [INPUT]: 无依赖
+ * [OUTPUT]: :root 上的设计变量：颜色、字体、字号、间距、圆角
+ * [POS]: styles 的最底层。全站取值只来自这里。浅色值与 prefers-color-scheme: dark 下的深色值都在本文件定义。
+ * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+ */
+
 @layer tokens {
   :root {
     color-scheme: light dark;

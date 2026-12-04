@@ -1,7 +1,10 @@
-/*
- * Site stylesheet entry. Layer order decides precedence, so later layers win
- * regardless of selector specificity in earlier ones.
+/**
+ * [INPUT]: 引入 ./styles 下 tokens、base、layout、components 四个文件
+ * [OUTPUT]: 全站唯一样式入口，由 main.ts 引入
+ * [POS]: assets 的层声明。层顺序 tokens → base → layout → components；后声明的层优先，与选择器权重无关。
+ * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
+
 @layer tokens, base, layout, components;
 
 @import './styles/tokens.css';

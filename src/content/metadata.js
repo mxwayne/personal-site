@@ -1,3 +1,10 @@
+/**
+ * [INPUT]: 依赖 ./site.ts 的 site；读取 import.meta.env.VITE_SITE_URL
+ * [OUTPUT]: 导出 normalizeSiteUrl、siteOrigin、pageMetadata、updatePageMetadata
+ * [POS]: content 中的页面元数据生成器。pageMetadata 是纯函数，prerender 与浏览器共用，保证两端 head 一致。域名为空时输出 noindex，不生成 canonical 与分享图。导入写 ./site.ts 全名，让 Node 测试可直接加载本文件。
+ * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+ */
+
 import { site } from './site.ts'
 
 export function normalizeSiteUrl(value = '') {

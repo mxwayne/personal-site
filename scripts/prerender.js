@@ -1,3 +1,10 @@
+/**
+ * [INPUT]: 依赖 vite 的 createServer、ssrLoadModule；依赖 src/entry-static.js；读取 dist/index.html 模板
+ * [OUTPUT]: 无导出。写入 dist 下每个页面的 .html、dist/robots.txt；配置域名时写入 dist/sitemap.xml
+ * [POS]: scripts 中 npm run build 的第二步，必须在 vite build 之后运行。以生产模式加载，避免开发期模板注释造成激活失配。替换 <!--metadata:start/end--> 与 <div id="app"></div>，并写入 data-page 供 main.ts 判断激活。
+ * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+ */
+
 import { createServer } from 'vite'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname, resolve } from 'node:path'

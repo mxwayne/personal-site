@@ -1,3 +1,9 @@
+<!--
+  [INPUT]: 依赖 @/content/site 的 site
+  [OUTPUT]: 路由页面 /contact
+  [POS]: views 中的联系页。邮箱与社交链接取自 site.ts。
+  [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+-->
 <template>
   <div class="page-shell content-page contact-page">
     <header class="page-heading">

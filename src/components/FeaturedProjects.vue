@@ -1,3 +1,9 @@
+<!--
+  [INPUT]: 依赖 ProjectCover、StatusTag；依赖 @/content/projects 的 projectInitial、stackTone、Project
+  [OUTPUT]: 组件，属性 items: Project[]
+  [POS]: components 中首页精选项目拼贴。最多取 4 项，按 大/小/小/大 排列；有封面的项目优先进入大格。链接优先指向项目文章，否则指向 /projects#id。
+  [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+-->
 <template>
   <ul class="feature-collage">
     <li v-for="{ size, project } in collage" :key="project.id" :class="`feature-${size}`">

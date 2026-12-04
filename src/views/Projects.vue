@@ -1,3 +1,9 @@
+<!--
+  [INPUT]: 依赖 ProjectCard、MediaGallery；依赖 @/content/projects、visual-studies.json
+  [OUTPUT]: 路由页面 /projects
+  [POS]: views 中的项目页。按 projectGroups 分组，筛选写入 ?group=。静态 HTML 列出全部分组，激活后再读取查询参数。Blender 作品区只在"全部"与"创作记录"下显示。
+  [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+-->
 <template>
   <div class="page-shell content-page">
     <header class="page-heading">

@@ -1,3 +1,10 @@
+/**
+ * [INPUT]: 依赖 vue/server-renderer 的 renderToString；依赖 ./router 的 createSiteRouter、routes；依赖 ./content/posts、./content/metadata
+ * [OUTPUT]: 导出 render(path)、publicPaths、legacyPaths、siteOrigin
+ * [POS]: src 的预渲染入口。只由 scripts/prerender.js 经 ssrLoadModule 加载，不进入浏览器包。publicPaths = 非重定向、无参数的路由 + 全部文章；legacyPaths = 重定向路由 + /articles/:slug。
+ * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+ */
+
 import { createSSRApp } from 'vue'
 import { renderToString } from 'vue/server-renderer'
 import App from './App.vue'

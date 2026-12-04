@@ -1,3 +1,9 @@
+<!--
+  [INPUT]: 依赖 PostList；依赖 @/content/posts 的 posts
+  [OUTPUT]: 路由页面 /writing
+  [POS]: views 中的文章归档。在标题、摘要、标签与正文纯文本中搜索；筛选写入 ?q= 与 ?category=；结果按年份分组。静态 HTML 含完整归档，激活后再读取查询参数。
+  [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+-->
 <template>
   <div class="page-shell content-page">
     <header class="page-heading">

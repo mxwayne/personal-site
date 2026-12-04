@@ -1,4 +1,10 @@
-/* Page frames: shell, header, footer and per-page grids. */
+/**
+ * [INPUT]: 依赖 tokens.css 的变量
+ * [OUTPUT]: 页面框架类：.page-shell、页头、页脚、各页网格
+ * [POS]: styles 的 layout 层。页头高度取 --header-height（64px）。改这个值时，同步 base.css 的 scroll-padding-top 与 router 的锚点偏移 80px。
+ * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+ */
+
 @layer layout {
   .page-shell {
     width: min(var(--shell-width), calc(100% - var(--shell-gutter)));

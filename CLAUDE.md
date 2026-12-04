@@ -7,11 +7,11 @@ Vue 3.5.17 + Vue Router 4.5.1 + Vite 7.3.6 + TypeScript 5.8.3 + markdown-it 15.0
 `VITE_SITE_URL` 为空时，页面输出 `noindex`，且不生成 canonical 与 sitemap。正式域名未定，保持为空。
 
 <directory>
-src/ - 站点源码，客户端入口 `main.ts`，预渲染入口 `entry-static.js` (5子目录: views, components, content, router, assets)
-src/content/ - 唯一内容源：项目、站点信息、摄影、文章 Markdown；改内容只改这里
-scripts/ - 构建期脚本：Markdown 解析插件、静态预渲染、产物验收
-tests/ - Node 内置 test runner：unit/ 校验内容，build/ 对产物做故障注入
-public/ - 原样拷贝的静态资源 (2子目录: images, media)；文章图片尺寸在构建期读取
+src/ - 站点源码，客户端入口 `main.ts`，预渲染入口 `entry-static.js` (5子目录: views, components, content, router, assets)，见 src/CLAUDE.md
+src/content/ - 唯一内容源：项目、站点信息、摄影、文章 Markdown；改内容只改这里，见 src/content/CLAUDE.md
+scripts/ - 构建期脚本：Markdown 解析插件、静态预渲染、产物验收，见 scripts/CLAUDE.md
+tests/ - Node 内置 test runner：unit/ 校验内容，build/ 对产物做故障注入，见 tests/CLAUDE.md
+public/ - 原样拷贝的静态资源 (2子目录: images, media)；只允许 webp/mp4，每个文件都必须被内容引用
 docs/ - 开发目标、验收记录与简化决策 (DEVELOPMENT.md, SIMPLIFICATION.md)
 docker/ - nginx 配置，供本地 Docker 预览镜像使用
 </directory>

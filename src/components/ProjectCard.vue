@@ -1,3 +1,9 @@
+<!--
+  [INPUT]: 依赖 ProjectCover、StatusTag；依赖 @/content/projects 的 Project 类型
+  [OUTPUT]: 组件，属性 project
+  [POS]: components 中项目页的卡片。article 的 id 等于项目 id，是 /projects#id 的锚点目标。外链在新窗口打开。
+  [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+-->
 <template>
   <article :id="project.id" class="project-card">
     <ProjectCover :project="project" />

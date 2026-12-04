@@ -1,4 +1,10 @@
-/* Element defaults and global utilities. No class-level layout here. */
+/**
+ * [INPUT]: 依赖 tokens.css 的变量
+ * [OUTPUT]: 元素默认样式；工具类 .skip-link、.sr-only
+ * [POS]: styles 的 base 层。只写元素选择器与全局工具类，不写类级布局。
+ * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+ */
+
 @layer base {
   *,
   *::before,

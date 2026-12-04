@@ -1,3 +1,9 @@
+<!--
+  [INPUT]: 依赖 FeaturedProjects、PostList；依赖 @/content 的 posts、site、projects、photography.json
+  [OUTPUT]: 路由页面 /
+  [POS]: views 中的首页：自我介绍、"最近在做"、精选项目、最近两篇文章、两张精选摄影。精选项目取 featured 为 true 的项目。
+  [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+-->
 <template>
   <div class="page-shell">
     <section class="home-intro">

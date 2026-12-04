@@ -1,3 +1,10 @@
+/**
+ * [INPUT]: 依赖 gray-matter 解析 front matter；依赖 markdown-it 渲染正文；依赖 image-size 读取图片尺寸
+ * [OUTPUT]: 导出 parseArticle、readArticles、blogContentPlugin
+ * [POS]: scripts 中文章管线的唯一实现。校验 front matter，禁用原始 HTML，为标题生成 section-* 锚点，为 /images/ 图片写入宽高。Vite 插件把结果暴露为 virtual:blog-posts；dev 下 .md 变化触发整页刷新。verify-build.js 与单元测试直接调用本文件。
+ * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+ */
+
 import { readFileSync, readdirSync } from 'node:fs'
 import { resolve } from 'node:path'
 import matter from 'gray-matter'

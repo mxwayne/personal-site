@@ -1,3 +1,10 @@
+/**
+ * [INPUT]: 无依赖
+ * [OUTPUT]: 导出 Project、Tone、ProjectStage 类型；导出 projects、projectGroups；导出 stackTone、stageTone、projectInitial、projectStage
+ * [POS]: content 中的项目清单与分组。status 是给读者看的自由文本；projectStage 用正则从 status 推断阶段，阶段只决定标签颜色。生成封面的颜色取 stack 中第一个已知技术。私有仓库不填 github。
+ * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+ */
+
 export interface Project {
   id: string
   name: string

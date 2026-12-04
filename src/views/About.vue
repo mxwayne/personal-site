@@ -1,3 +1,9 @@
+<!--
+  [INPUT]: 依赖 @/content/site 的 site
+  [OUTPUT]: 路由页面 /about
+  [POS]: views 中的关于页。全部文案取自 site.ts，本文件只负责排版。
+  [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+-->
 <template>
   <div class="page-shell content-page">
     <header class="page-heading">

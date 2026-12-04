@@ -1,3 +1,10 @@
+/**
+ * [INPUT]: 依赖 ./blog-content.js 的 readArticles、parseArticle；依赖 src/content/metadata.js 的 normalizeSiteUrl；依赖 vite 的 loadEnv
+ * [OUTPUT]: 导出 verifyBuild({ directory, contentDirectory, origin })；直接运行时验收 dist
+ * [POS]: scripts 中的产物验收。页面与旧地址清单在此手写，不从路由表推导：验收方不信任被验对象。检查单个 h1、元数据、草稿泄漏、站内链接与锚点、sitemap 与 robots。
+ * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+ */
+
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { resolve, relative, sep } from 'node:path'

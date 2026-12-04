@@ -1,3 +1,10 @@
+/**
+ * [INPUT]: 依赖 vue-router；依赖 @/content/posts 的 findPost、posts、articlePath；依赖 @/content/metadata 的 pageMetadata、updatePageMetadata
+ * [OUTPUT]: 导出 routes、createSiteRouter()；默认导出浏览器端路由实例
+ * [POS]: src 的唯一路由表。页面标题与描述写在路由 meta。重定向路由承接旧站地址，prerender 为每条生成兼容 HTML。SSR 用内存 history；浏览器在每次导航后刷新 head 元数据。锚点滚动偏移 80px，对应 64px 吸顶页头。新增页面或旧地址时，同步修改 scripts/verify-build.js 的路径清单。
+ * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+ */
+
 import { createRouter, createWebHistory, createMemoryHistory } from 'vue-router'
 import { findPost, posts, articlePath } from '@/content/posts'
 import { pageMetadata, updatePageMetadata } from '@/content/metadata'

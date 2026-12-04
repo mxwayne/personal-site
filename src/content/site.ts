@@ -1,3 +1,10 @@
+/**
+ * [INPUT]: 无依赖
+ * [OUTPUT]: 导出 site 对象
+ * [POS]: content 中的个人信息唯一来源：名称、简介、联系方式、技能、社交链接、"最近在做"。now.project 必须等于 projects.ts 中某个项目 id，site-content 测试强制此约束。
+ * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+ */
+
 export const site = {
   name: 'Wayne',
   description:

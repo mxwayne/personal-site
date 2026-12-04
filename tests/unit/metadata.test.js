@@ -1,3 +1,10 @@
+/**
+ * [INPUT]: 依赖 src/content/metadata.js 的 normalizeSiteUrl、pageMetadata
+ * [OUTPUT]: 无导出。node:test 用例
+ * [POS]: tests/unit 中元数据的测试：覆盖域名为空与已配置两个分支，以及 VITE_SITE_URL 的格式校验。
+ * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+ */
+
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { normalizeSiteUrl, pageMetadata } from '../../src/content/metadata.js'
