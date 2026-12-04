@@ -8,7 +8,7 @@ Wayne 的轻量个人主页：介绍自己，展示项目与摄影作品，保�
 
 ## 运行与构建
 
-Node 24 / npm 11（版本见 `.nvmrc`）。
+Node 24（版本见 `.nvmrc`）。本地、CI 与 Docker 使用 Node 自带的 npm 11；Cloudflare 构建镜像固定 npm 10.9.2，没有覆盖变量。两个版本按同一锁文件安装出相同依赖，`engines` 同时允许两者。
 
 ```sh
 nvm use
