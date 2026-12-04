@@ -1,0 +1,169 @@
+/**
+ * [INPUT]: 依赖 tokens.css 的变量
+ * [OUTPUT]: 文章页、目录、prose 正文排版
+ * [POS]: styles/components 的片段，由 components.css 导入。阅读部件。.prose 同时用于 Markdown 正文与关于页文案。
+ * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+ */
+
+@layer components {
+  /* Article */
+  .back-link {
+    font-size: var(--text-ui);
+    color: var(--muted);
+  }
+  .article-heading {
+    margin-block: var(--space-10);
+    padding-bottom: var(--space-8);
+    border-bottom: 1px solid var(--line);
+  }
+  .article-heading h1 {
+    font-size: var(--text-h1);
+    line-height: 1.4;
+  }
+  .article-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+    margin-top: var(--space-6);
+    font-size: var(--text-ui);
+    color: var(--muted);
+  }
+  .article-toc {
+    padding-bottom: var(--space-7);
+    margin-bottom: var(--space-8);
+    border-bottom: 1px solid var(--line);
+  }
+  .article-toc h2 {
+    font-size: var(--text-base);
+    margin-bottom: var(--space-4);
+  }
+  .article-toc ol {
+    padding-left: 1.5em;
+    margin: 0;
+  }
+  .article-toc li + li {
+    margin-top: var(--space-3);
+  }
+  .article-toc a {
+    color: var(--accent);
+  }
+  .article-footer {
+    border-top: 1px solid var(--line);
+    margin-top: var(--space-12);
+    padding-top: var(--space-6);
+    font-size: var(--text-ui);
+    color: var(--muted);
+  }
+  .article-footer a {
+    display: inline-block;
+    margin-top: var(--space-4);
+  }
+  .article-next {
+    margin-top: var(--space-10);
+  }
+  .article-next ul {
+    list-style: none;
+    margin: var(--space-4) 0 0;
+    padding: 0;
+  }
+  .article-next li + li {
+    border-top: 1px solid var(--line);
+  }
+  .article-next a {
+    display: grid;
+    gap: var(--space-2);
+    padding-block: var(--space-5);
+    margin-top: 0;
+    text-decoration: none;
+  }
+  .article-next strong {
+    color: var(--ink);
+    font-size: var(--text-lg);
+    line-height: 1.6;
+  }
+  .article-next a:hover strong {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+
+  /* Prose (Markdown + About copy) */
+  .prose {
+    font-size: var(--text-lead);
+    line-height: var(--leading-body);
+    overflow-wrap: anywhere;
+  }
+  .prose p,
+  .prose ul,
+  .prose ol {
+    margin-block: 18px;
+  }
+  .prose h2 {
+    margin: var(--space-12) 0 18px;
+    font-size: var(--text-3xl);
+  }
+  .prose h3 {
+    margin: var(--space-8) 0 14px;
+    font-size: 1.3rem;
+  }
+  .prose h4 {
+    margin: var(--space-7) 0 var(--space-3);
+    font-size: var(--text-lead);
+  }
+  .prose li {
+    margin-block: var(--space-2);
+  }
+  .prose ul,
+  .prose ol {
+    padding-left: 1.5em;
+  }
+  .prose img {
+    width: auto;
+    max-height: 650px;
+    height: auto;
+    margin: var(--space-7) auto;
+  }
+  .prose a {
+    color: var(--accent);
+  }
+  .prose blockquote {
+    margin: var(--space-7) 0;
+    padding: var(--space-4) var(--space-6);
+    background: var(--surface);
+    border-radius: var(--radius-sm);
+  }
+  .prose hr {
+    border: 0;
+    border-top: 1px solid var(--line);
+    margin-block: var(--space-10);
+  }
+  .prose table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-ui);
+    line-height: var(--leading-ui);
+  }
+  .prose th,
+  .prose td {
+    padding: var(--space-3);
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+  }
+  .prose pre {
+    overflow: auto;
+    padding: var(--space-5);
+    background: var(--surface);
+    border-radius: var(--radius-sm);
+    font-size: var(--text-ui);
+    line-height: var(--leading-ui);
+  }
+  .prose code {
+    background: var(--surface);
+    padding: 0.1em 0.25em;
+    border-radius: 3px;
+    font-size: 0.9em;
+  }
+  .prose pre code {
+    padding: 0;
+    background: none;
+  }
+}

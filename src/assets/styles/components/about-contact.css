@@ -1,0 +1,53 @@
+/**
+ * [INPUT]: 依赖 tokens.css 的变量
+ * [OUTPUT]: 关于页与联系页部件
+ * [POS]: styles/components 的片段，由 components.css 导入。关于页与联系页专属部件。
+ * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+ */
+
+@layer components {
+  /* About & contact */
+  .about-portrait img {
+    width: 100%;
+    height: auto;
+  }
+  .about-portrait figcaption {
+    color: var(--muted);
+    font-size: var(--text-sm);
+    margin-top: 14px;
+  }
+  .about-copy > h2 {
+    margin-top: 0;
+  }
+  .skills-list {
+    margin: var(--space-6) 0;
+  }
+  .skills-list dt {
+    font-weight: var(--weight-bold);
+    margin-top: var(--space-5);
+  }
+  .skills-list dd {
+    margin: var(--space-1) 0 0;
+    color: var(--muted);
+  }
+  .contact-intro {
+    color: var(--muted);
+    margin-bottom: var(--space-3);
+  }
+  .contact-email {
+    font-size: clamp(1.25rem, 4vw, 2rem);
+    overflow-wrap: anywhere;
+  }
+  .contact-social {
+    margin-top: var(--space-14);
+  }
+  .social-links {
+    margin: var(--space-6) 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-6);
+    font-size: var(--text-ui);
+  }
+}

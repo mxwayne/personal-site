@@ -1,0 +1,92 @@
+/**
+ * [INPUT]: 依赖 tokens.css 的变量
+ * [OUTPUT]: 媒体画廊网格、作品 dialog
+ * [POS]: styles/components 的片段，由 components.css 导入。画廊部件，对应 MediaGallery.vue。
+ * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+ */
+
+@layer components {
+  /* Media gallery & dialog */
+  .work-grid {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-8) var(--space-6);
+  }
+  .work-open {
+    text-align: left;
+    display: block;
+    width: 100%;
+    padding: 0;
+    background: transparent;
+    border: 0;
+  }
+  .work-open img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+  .work-caption {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: var(--space-3);
+  }
+  .work-caption strong {
+    font-weight: var(--weight-medium);
+    font-size: var(--text-body-sm);
+  }
+  .work-caption > span {
+    font-size: var(--text-xs);
+    color: var(--muted);
+  }
+  .work-dialog {
+    border: 0;
+    padding: 0;
+    width: min(1000px, calc(100% - var(--space-8)));
+    max-height: calc(100svh - var(--space-8));
+    color: var(--ink);
+    background: var(--bg);
+    border-radius: var(--radius-md);
+  }
+  .work-dialog::backdrop {
+    background: var(--backdrop);
+  }
+  .dialog-content {
+    padding: var(--space-6);
+  }
+  .dialog-close {
+    display: block;
+    margin: 0 0 var(--space-4) auto;
+    min-height: var(--tap-size);
+    padding: var(--space-2) var(--space-5);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--bg);
+  }
+  .dialog-close:hover {
+    background: var(--surface);
+  }
+  .dialog-content > img,
+  .dialog-content > video {
+    max-height: 65svh;
+    width: 100%;
+    object-fit: contain;
+  }
+  .dialog-caption {
+    max-width: 720px;
+    margin: var(--space-6) auto 0;
+  }
+  .dialog-caption h2 {
+    font-size: var(--text-xl);
+  }
+  .dialog-caption p {
+    color: var(--muted);
+    font-size: var(--text-body-sm);
+    margin-top: var(--space-3);
+  }
+}

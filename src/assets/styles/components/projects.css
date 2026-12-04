@@ -1,0 +1,145 @@
+/**
+ * [INPUT]: 依赖 tokens.css 的变量
+ * [OUTPUT]: 项目封面、项目页分组与卡片
+ * [POS]: styles/components 的片段，由 components.css 导入。项目部件。封面统一 16:10；无截图时显示生成封面。
+ * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+ */
+
+@layer components {
+  /* Project cover: screenshot or generated monogram, both 16:10 */
+  .project-cover {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    margin: 0;
+    overflow: hidden;
+    background: var(--surface);
+  }
+  .project-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .project-cover-generated {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: var(--space-5) var(--space-6);
+    background: var(--tone-bg);
+    color: var(--tone-fg);
+  }
+  .project-cover-generated::after {
+    /* A quiet geometric echo of the monogram. */
+    content: '';
+    position: absolute;
+    right: -12%;
+    top: -30%;
+    width: 60%;
+    aspect-ratio: 1;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    opacity: 0.18;
+  }
+  .cover-initial {
+    font-size: clamp(3rem, 6vw, 4.5rem);
+    font-weight: var(--weight-bold);
+    line-height: 1;
+  }
+  .cover-stack {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.02em;
+    opacity: 0.85;
+  }
+
+  /* Projects page */
+  .project-filter {
+    margin-bottom: var(--space-12);
+  }
+  .filter-count {
+    margin-left: 6px;
+    color: var(--muted);
+    font-size: var(--text-xs);
+  }
+  [aria-pressed='true'] > .filter-count {
+    color: inherit;
+    opacity: 0.7;
+  }
+  .project-group + .project-group {
+    margin-top: var(--space-16);
+  }
+  .project-group > p {
+    color: var(--muted);
+    margin: var(--space-2) 0 var(--space-7);
+  }
+  .project-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-6);
+  }
+  .project-card {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+  }
+  .project-card .project-cover {
+    border-bottom: 1px solid var(--line);
+  }
+  .project-card-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-5);
+  }
+  .project-card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+    font-size: var(--text-xs);
+    color: var(--muted);
+  }
+  .project-card h3 {
+    font-size: var(--text-xl);
+    line-height: var(--leading-tight);
+    margin-top: var(--space-1);
+  }
+  .project-card h3 a {
+    text-decoration: none;
+  }
+  .project-card h3 a:hover {
+    text-decoration: underline;
+  }
+  .project-card-body > p {
+    color: var(--muted);
+    font-size: var(--text-body-sm);
+  }
+  .project-stack {
+    margin-top: auto;
+    padding-top: var(--space-2);
+    font-size: var(--text-sm);
+    line-height: var(--leading-ui);
+  }
+  .project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+    font-size: var(--text-ui);
+  }
+  .project-links a {
+    color: var(--accent);
+  }
+  .project-gallery {
+    margin-top: var(--space-16);
+  }
+  .project-gallery > p {
+    margin: var(--space-3) 0 var(--space-7);
+    color: var(--muted);
+  }
+}

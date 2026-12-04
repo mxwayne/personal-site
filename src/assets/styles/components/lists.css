@@ -1,0 +1,162 @@
+/**
+ * [INPUT]: 依赖 tokens.css 的变量
+ * [OUTPUT]: 文章列表、首页精选摄影、搜索框与筛选按钮
+ * [POS]: styles/components 的片段，由 components.css 导入。列表与筛选部件。筛选按钮用 aria-pressed 表示选中，被文章、项目、画廊共用。
+ * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+ */
+
+@layer components {
+  /* Post list */
+  .post-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .post-list > li {
+    border-top: 1px solid var(--line);
+  }
+  .post-list > li:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+  .post-link {
+    display: grid;
+    grid-template-columns: 132px 1fr auto;
+    gap: var(--space-6);
+    padding: var(--space-8) 0;
+    text-decoration: none;
+  }
+  .post-link:hover :is(h2, h3) {
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 6px;
+  }
+  .post-meta {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    font-size: var(--text-sm);
+    color: var(--muted);
+    padding-top: 5px;
+  }
+  .post-summary :is(h2, h3) {
+    font-size: var(--text-xl);
+  }
+  .post-summary p {
+    margin-top: var(--space-2);
+    color: var(--muted);
+    font-size: var(--text-body-sm);
+  }
+  .post-read {
+    align-self: center;
+    font-size: var(--text-sm);
+    white-space: nowrap;
+    color: var(--accent);
+  }
+
+  /* Home: featured photos */
+  .featured-works {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-8);
+  }
+  .featured-works a {
+    text-decoration: none;
+  }
+  .featured-works img {
+    aspect-ratio: 4 / 3;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+  }
+  .featured-works h3 {
+    font-size: var(--text-lg);
+    margin-top: var(--space-4);
+  }
+  .featured-works p {
+    font-size: var(--text-body-sm);
+    color: var(--muted);
+    margin-top: var(--space-1);
+  }
+
+  /* Search & filters */
+  .blog-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: end;
+    gap: var(--space-6);
+  }
+  .search-field {
+    display: grid;
+    gap: 10px;
+    font-size: var(--text-ui);
+    width: min(100%, 300px);
+  }
+  .search-field input {
+    font-size: var(--text-base);
+    width: 100%;
+    padding: var(--space-3) 14px;
+    border: 1px solid var(--line-strong);
+    background: transparent;
+    border-radius: var(--radius-sm);
+    color: var(--ink);
+  }
+  .filter-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  .filter-group button {
+    min-height: var(--tap-size);
+    padding: var(--space-2) 14px;
+    border: 1px solid transparent;
+    background: transparent;
+    border-radius: var(--radius-sm);
+    font-size: var(--text-ui);
+  }
+  .filter-group button:hover {
+    background: var(--surface);
+  }
+  .filter-group button[aria-pressed='true'] {
+    background: var(--ink);
+    color: var(--on-ink);
+  }
+  .results-count {
+    margin: var(--space-6) 0 var(--space-4);
+    color: var(--muted);
+    font-size: var(--text-sm);
+  }
+  .archive-status {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    margin-block: var(--space-6);
+  }
+  .archive-status .results-count {
+    margin: 0;
+  }
+  .reset-filters {
+    min-height: var(--tap-size);
+    padding: var(--space-2) 0;
+    border: 0;
+    background: transparent;
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
+  .archive-year + .archive-year {
+    margin-top: var(--space-12);
+  }
+  .archive-year > h2 {
+    margin-bottom: var(--space-4);
+  }
+  .empty-state {
+    padding: var(--space-16) 0;
+  }
+  .empty-state p {
+    margin-block: var(--space-3) var(--space-6);
+    color: var(--muted);
+  }
+}
