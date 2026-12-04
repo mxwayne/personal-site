@@ -3,7 +3,7 @@
 Wayne 的轻量个人主页：介绍自己，展示项目与摄影作品，保存写作记录，并提供联系方式。
 
 - 仓库：[mxwayne/personal-site](https://github.com/mxwayne/personal-site)
-- 开发服务默认：`http://127.0.0.1:8080`；当前生产产物预览：`http://127.0.0.1:5188/`。本轮尚未发布新版，没有已确认的新版公开网址。
+- 本地地址：开发服务 `http://127.0.0.1:8080`（`npm run dev`）；产物预览 `http://127.0.0.1:4173`（`npm run preview`）；Docker 预览 `http://127.0.0.1:8090`（`npm run docker:up`）。端口在 `vite.config.ts` 中固定，被占用时启动失败，不自动换端口。本轮尚未发布新版，没有已确认的新版公开网址。
 - 技术栈：Vue 3、Vue Router、TypeScript 内容模型、Vite、CSS、Markdown。无需后端、数据库、账号或环境密钥。
 
 ## 运行与构建

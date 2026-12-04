@@ -7,6 +7,9 @@
 ehthumbs.db
 Thumbs.db
 
+# 本地生成物（设计导出、生图结果），不进入仓库
+/output
+
 # 依赖目录
 node_modules
 /dist

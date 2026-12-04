@@ -11,10 +11,17 @@ export default defineConfig({
       '@': path.resolve(__dirname, './src'),
     },
   },
+  // 端口固定：被占用时直接报错，不静默换端口，保证 README 与 .claude/launch.json 写的地址可信
   server: {
     port: 8080,
     host: '127.0.0.1',
+    strictPort: true,
     open: false,
+  },
+  preview: {
+    port: 4173,
+    host: '127.0.0.1',
+    strictPort: true,
   },
   build: {
     rollupOptions: {
