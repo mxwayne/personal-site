@@ -39,10 +39,11 @@ lerna-debug.log*
 *.sln
 *.sw?
 
-# 部署配置
+# 部署配置（.wrangler 为 wrangler dev 的本地状态）
 .vercel
 .netlify
 .firebase
+.wrangler
 
 # 测试覆盖率
 coverage
