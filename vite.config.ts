@@ -6,6 +6,10 @@ import { blogContentPlugin } from './scripts/blog-content.js'
 // https://vitejs.dev/config/
 export default defineConfig({
   plugins: [vue(), blogContentPlugin()],
+  // 页脚的预渲染年份。prerender.js 重新加载本配置，取值与客户端构建一致
+  define: {
+    'import.meta.env.BUILD_YEAR': new Date().getFullYear(),
+  },
   resolve: {
     alias: {
       '@': path.resolve(__dirname, './src'),

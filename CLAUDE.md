@@ -17,7 +17,7 @@ docker/ - nginx 配置，供本地 Docker 预览镜像使用
 </directory>
 
 <config>
-vite.config.ts - 构建配置与端口唯一来源：dev 8080、preview 4173，均为 strictPort
+vite.config.ts - 构建配置与端口唯一来源：dev 8080、preview 4173，均为 strictPort；define 注入 import.meta.env.BUILD_YEAR
 .claude/launch.json - 编辑器启动项，只调用 npm scripts，不重复声明端口参数
 vercel.json - 托管配置：cleanUrls、取消 SPA 回退、旧地址永久重定向、静态资源长缓存
 Dockerfile / docker-compose.yml - 多阶段镜像：Node 构建并验收，nginx 提供服务，端口 8090
